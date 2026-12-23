@@ -4,7 +4,9 @@
 
 DOI [10.5281/zenodo.25570007](https://doi.org/10.5281/zenodo.25570007)
 
-Die Wiener Zitierregeln von Leonhard Winkelbauer beschreiben, wie juristische Quellen in Fußnoten und im Literaturverzeichnis nach österreichischer Zitierpraxis nachgewiesen werden. Das Regelwerk lässt sich von Hand anwenden. Für Zotero steht ein eigener Zitierstil bereit.
+Die Wiener Zitierregeln (WZR) sind ein technologieneutraler Zitierstandard für die deutschsprachige Rechtswissenschaft mit Schwerpunkt auf der österreichischen Zitierpraxis. In 217 Randziffern regeln sie den Nachweis von Literatur, Judikatur, Rechtsvorschriften, Materialien und Internetquellen. Beispiele zeigen, wie sich Erstzitat, Folgezitat und Eintrag im Literaturverzeichnis unterscheiden.
+
+Das **Regelwerk** lässt sich von Hand anwenden. Für Zotero stehen der **Zitierstil** wzr.csl und eine **Ausfüllhilfe** mit 24 Beispielen zur Verfügung. Das Gesamtpaket enthält außerdem die Textfassung des Regelwerks, Feldhinweise, optionale Hilfen für Import und Schlussprüfung sowie Testfälle. Wer eine Regel zitiert, nennt die verwendete Fassung und die einschlägige Randziffer.
 
 | Einstieg | Inhalt |
 |---|---|
