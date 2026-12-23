@@ -8,9 +8,9 @@ Die Wiener Zitierregeln von Leonhard Winkelbauer beschreiben, wie juristische Qu
 
 | Einstieg | Inhalt |
 |---|---|
-| [Regelwerk als PDF](output/pdf/WZR-Regelwerk.pdf) oder [als Text](WZR.md) | 217 Randziffern mit Übersicht nach Werkart und Beispielen für Erst- und Folgezitate |
+| [Regelwerk als PDF](WZR-Regelwerk.pdf) oder [als Text](WZR.md) | 217 Randziffern mit Übersicht nach Werkart und Beispielen für Erst- und Folgezitate |
 | [Zotero-Stil](wzr.csl) | Fußnoten und Literaturverzeichnis in Word |
-| [Ausfüllhilfe als PDF](output/pdf/WZR-Ausfuellhilfe.pdf) | 24 Beispiele mit Zotero-Feldern, Stellenangabe in Word und Zitierform |
+| [Ausfüllhilfe als PDF](WZR-Ausfuellhilfe.pdf) | 24 Beispiele mit Zotero-Feldern, Stellenangabe in Word und Zitierform |
 | [Gesamtpaket](#gesamtpaket) | Regelwerk, Stil, Ausfüllhilfe, ergänzende Anleitungen und Tests |
 
 [Änderungen](VERSIONEN.md), [Zitierempfehlung](#zitierempfehlung), [Quellen](HINWEISE.md) und [Lizenzen](LICENSE.md)

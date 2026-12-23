@@ -12,7 +12,7 @@ Für jeden Bestandteil gilt die in der Tabelle angeführte Lizenz. Die Rechte Dr
 
 | Bestandteil | Lizenz | Volltext |
 |---|---|---|
-| [Regelwerk](WZR.md) mit [PDF](output/pdf/WZR-Regelwerk.pdf), [Ausfüllhilfe](output/pdf/WZR-Ausfuellhilfe.pdf), [Feldhinweise](WZR-Zotero.md), Einstieg, [Änderungen](VERSIONEN.md), [Quellenhinweise](HINWEISE.md) und eigene Texte zu Lizenzen und [Zitiermetadaten](CITATION.cff) | Creative Commons Namensnennung 4.0 International | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| [Regelwerk](WZR.md) mit [PDF](WZR-Regelwerk.pdf), [Ausfüllhilfe](WZR-Ausfuellhilfe.pdf), [Feldhinweise](WZR-Zotero.md), Einstieg, [Änderungen](VERSIONEN.md), [Quellenhinweise](HINWEISE.md) und eigene Texte zu Lizenzen und [Zitiermetadaten](CITATION.cff) | Creative Commons Namensnennung 4.0 International | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 | [Zitierstil für Zotero](wzr.csl) | Creative Commons Namensnennung – Weitergabe unter gleichen Bedingungen 3.0 Unported | [CC BY-SA 3.0](LICENSES/CC-BY-SA-3.0.txt) |
 | Optionale Anleitungen, Konfigurationen und Hilfsprogramme in `skills/`, Prüfprogramme, Testfälle und Protokolle in `scripts/`, `tests/` und `docs/` | MIT License mit Urheberrechtsvermerk, Erlaubnis und Haftungsausschluss | [MIT](LICENSES/MIT.txt) |
 

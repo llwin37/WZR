@@ -8,7 +8,7 @@ DOI [10.5281/zenodo.25570007](https://doi.org/10.5281/zenodo.25570007)
 
 | Bestandteil | Herkunft | Lizenz |
 |---|---|---|
-| [Regelwerk](WZR.md) und [Regelwerk als PDF](output/pdf/WZR-Regelwerk.pdf), [PDF-Ausfüllhilfe](output/pdf/WZR-Ausfuellhilfe.pdf), [Feldhinweise](WZR-Zotero.md), Einstieg, Änderungsübersicht, eigene Lizenzhinweise und Zitiermetadaten sowie diese Hinweise | Eigene Redaktion der Wiener Zitierregeln mit schematischen Beispielen | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) |
+| [Regelwerk](WZR.md) und [Regelwerk als PDF](WZR-Regelwerk.pdf), [PDF-Ausfüllhilfe](WZR-Ausfuellhilfe.pdf), [Feldhinweise](WZR-Zotero.md), Einstieg, Änderungsübersicht, eigene Lizenzhinweise und Zitiermetadaten sowie diese Hinweise | Eigene Redaktion der Wiener Zitierregeln mit schematischen Beispielen | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) |
 | `wzr.csl` | Eigenständige Umsetzung in [Citation Style Language](https://citationstyles.org/) | [CC BY-SA 3.0 Unported](https://creativecommons.org/licenses/by-sa/3.0/deed.de) entsprechend den [CSL-Vorgaben](https://github.com/citation-style-language/styles/blob/master/STYLE_REQUIREMENTS.md) |
 | Optionale Hilfen samt Anweisungen, Konfiguration und Skripten in `skills/` | Projektspezifische Abläufe für Erfassung und Schlussprüfung | [MIT](https://opensource.org/license/mit) |
 | Prüfprogramme, synthetische Testdaten und Erwartungsprotokolle in `scripts/`, `tests/` und `docs/` | Eigene Testfälle und damit ermittelte Ergebnisse | [MIT](https://opensource.org/license/mit) |
