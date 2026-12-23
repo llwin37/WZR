@@ -1,0 +1,4 @@
+interface:
+  display_name: "WZR-Import"
+  short_description: "Quellen recherchieren und für WZR in Zotero erfassen"
+  default_prompt: "Bereite mit $wzr-import die angegebenen Quellen für Zotero vor."

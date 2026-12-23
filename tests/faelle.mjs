@@ -1,0 +1,103 @@
+// Eigene Testdaten in Zotero-Feldnamen. Keine Kopie einer Bibliothek.
+export const person = (lastName,creatorType='author',firstName='Ada') => ({creatorType,lastName,firstName});
+const author = person('Test'), editor = person('Blau','editor');
+const org = {creatorType:'author',name:'Institut Beispiel'};
+const work = {title:'Der Datentest',shortTitle:'Datentest',date:'2025',creators:[author]};
+const book = {itemType:'book',...work};
+const article = {itemType:'journalArticle',creators:[author],title:'Wer schützt Daten?',
+  publicationTitle:'Zeitschrift für Kunstfälle',journalAbbreviation:'ZK',date:'2025',pages:'8',issue:'3'};
+const chapter = {itemType:'bookSection',creators:[person('Zinn'),editor],title:'A',bookTitle:'Sammeltest',date:'2025',pages:'1'};
+const comment = {itemType:'document',title:'Testrecht – Art 4',shortTitle:'TR',date:'2025',
+  creators:[author,editor],extra:'container-title: Testrecht\npart-title: Art 4'};
+const online = {...comment,date:'',url:'https://example.org/kommentar',extra:comment.extra+'\nmedium: example.org'};
+const at = {itemType:'case',court:'OGH',docketNumber:'1 Ob 1/20a',caseName:'Suchtext',
+  dateDecided:'2020-03-04',url:'https://example.org/1',reporter:'ECLI:AT:TEST:2020:1'};
+const eu = {...at,court:'EuGH',docketNumber:'C-1/20',reporter:'ECLI:EU:C:2020:1',extra:'collection-title: EU'};
+const hr = {...at,court:'EGMR',docketNumber:'123/20',shortTitle:'Probe/AT',reporter:'',extra:'genre: EGMR'};
+const statute = {itemType:'statute',nameOfAct:'Testgesetz (TG)',shortTitle:'TG',publicLawNumber:'BGBl I 2020/1'};
+const report = {itemType:'report',title:'Testvorschlag',shortTitle:'COM(2020) 1 final',
+  institution:'Kommission',date:'2020',url:'https://example.org/antrag'};
+const web = {itemType:'webpage',url:'https://example.org/test',accessDate:'2026-01-01',extra:'source: example.org/test'};
+const post = {...web,title:'Fragen zum Datenschutz',shortTitle:'Datenschutz',creators:[author],date:'2025-02-01'};
+const paper = {itemType:'preprint',...work,genre:'Working Paper'};
+const group = (role,n) => ['Eins','Zwei','Drei','Vier'].slice(0,n).map(x=>person(role[0].toUpperCase()+x,role));
+export const cases = {};
+function add(id,rule,family,input,bib=false) {
+  cases[id] = {rule,family,input:{uri:'urn:example:'+id,...input},bib};
+}
+add('Z','3','Buch',{...book,creators:[person('Zinn')],volume:'IV/2a',edition:'2'},true);
+add('A','3','Buch',{...book,creators:[person('Ahorn')]},true);
+add('Hrsg','3.3','Herausgeberwerk',{...book,creators:[editor]},true);
+add('Studie','12.22','Buch',{...book,creators:[org]},true);
+add('OhneKurz','3.2','Buch ohne Kurzform',{...book,shortTitle:''},true);
+add('N4','1.1','Beitrag',{...chapter,creators:[...group('author',4),...group('editor',3)]},true);
+add('H4','1.1','Beitrag',{...chapter,creators:[...group('author',3),...group('editor',4)]},true);
+for (const [id,given] of [['N1','Anna'],['N2','Berta'],['N3','Anton']])
+  add(id,'1.2','Buch',{...book,title:'Titel '+id,creators:[person('Gleich','author',given)]},true);
+add('ZK','2','Aufsatz',article,true);
+add('Nummer','2.3','Unpaginiert',{...article,pages:'',extra:'number: 47'},true);
+add('Vorrang','2.3','Aufsatz',{...article,extra:'number: 47'},true);
+add('Heft','2.3','Fundstelle fehlt',{...article,pages:''},true);
+add('Lang','2.7','Kürzel fehlt',{...article,journalAbbreviation:''},true);
+add('Glosse','6.21','Aufsatz',{...article,creators:[person('Apfel')],title:'Anm zu OGH 1 Ob 1/20a'},true);
+add('Rez','2.1','Aufsatz',{...article,title:'Rezension zu Test, Probe!'},true);
+add('KA','4.7','Beitrag',chapter,true);
+add('KB','4.7','Beitrag',{...chapter,title:'B',pages:'11'},true);
+add('FS','4.4','Festschrift',{...chapter,shortTitle:'FS Probe II'},true);
+add('GedS','4.4','Festschrift',{...chapter,shortTitle:'GedS Probe'},true);
+add('Par','4.3','Beitrag',{...chapter,pages:'§ 12',edition:'2'},true);
+add('Kap','4.3','Beitrag',{...chapter,pages:'Kap 2'},true);
+add('K4','5a','Kommentar',comment,true);
+add('K8','5.18','Kommentar',{...comment,title:'Testrecht – Art 8',extra:comment.extra.replace('4','8')},true);
+add('K9','5.18','Kommentar',{...comment,title:'Testrecht – Art 9',extra:comment.extra.replace('4','9'),creators:[person('Rot'),editor]},true);
+add('K2','5.3','Kommentar',{...comment,date:'2026',extra:comment.extra+'\nedition: 2\nvolume-title: StGB'},true);
+add('Leer','5.2','Kommentar',{...comment,shortTitle:'',extra:comment.extra+'\nedition: 4'},true);
+add('ON','5b','Onlinekommentar',{...online,extra:online.extra+'\nversion: 1.10\nstatus: 10/2018\nedition: 2'},true);
+add('ON0','5.13','Onlinekommentar',online,true);
+add('ON2','5.12','Onlinekommentar',{...online,title:'Testrecht – Vor § 16',extra:online.extra.replace('Art 4','Vor § 16')+'\nedition: 2'},true);
+add('AT','6.1','Allgemein',{...at,abstractNote:'SZ 2020/1'});
+add('Kette','6.18','Allgemein',{...at,abstractNote:'SZ 2020/1 = ZK 2020, 7 (krit <i>Test/Blau</i>)',shortTitle:'Licht'});
+add('Senat','6.7','Allgemein',{...at,extra:'section: verstSen'});
+add('Rollen','7.21','Allgemein',{...at,creators:[author,person('Kanzlei','counsel'),person('Hilfe','contributor')]});
+add('EU','7.1','EU',eu);
+add('EU0','7.8','ECLI fehlt',{...eu,reporter:''});
+add('Anhang','7.14','Anhängig',{itemType:'case',court:'EuG',docketNumber:'T-8/25',extra:eu.extra+'\nstatus: anhängig'});
+add('Verb','7.9','EU',{...eu,docketNumber:'C-1/20 bis C-3/20',shortTitle:'Test ua',abstractNote:'ZK 2020, 7 (<i>Test</i>)'});
+add('GA','7.17','Schlussanträge',{...eu,creators:[author],reporter:'ECLI:EU:C:2020:2',extra:eu.extra+'\npart-title: Ergänzende'});
+add('GA0','7.18','ECLI fehlt',{...eu,creators:[author],reporter:''});
+add('EGMR','8.1','EGMR',{...hr,extra:hr.extra+'\nsection: GK',reporter:'ECLI:CE:TEST:2020:1'});
+add('SV','8.7','Sondervotum',{...hr,creators:[author],extra:hr.extra+'\npart-title: Diss Op'});
+add('Adv','8.9','Gutachten',{...hr,shortTitle:'',extra:hr.extra+'\nmedium: Adv Op'});
+add('DE','8.12','Allgemein',{...at,court:'BGH',docketNumber:'I ZR 1/20',reporter:'',abstractNote:'BGHZ 99, 7'});
+add('INT','8.10','Allgemein',{itemType:'case',court:'TestGH'});
+add('EFTA','8.10','Allgemein',{...at,court:'EFTA-GH',docketNumber:'E-1/20',reporter:''});
+add('Manuell','8.11','Manuell',{...at,extra:'original-title: TestGH, <i>Fall</i> [2020]'});
+add('RIS','9','RIS',{itemType:'case',caseName:'Suchhilfe',court:'RIS-Justiz',docketNumber:'RS0000001',
+  extra:'source: RIS-Justiz',url:'https://example.org/rs',abstractNote:'STAMMTEXT'});
+add('TG','10','Norm',{...statute,history:'idStF'});
+add('VO','11a','Norm',{...statute,nameOfAct:'VO (EU) 2024/1 (TV)',shortTitle:'TV',publicLawNumber:'ABl L 2024/1',history:'idF VO (EU) 2025/2'});
+add('Vertrag','11b','Norm',{...statute,nameOfAct:'Testvertrag (TV)',shortTitle:'TV',publicLawNumber:'ABl C 2016/1, 2'});
+add('VR','11d','Norm',{...statute,nameOfAct:'Testkonvention (TK)',shortTitle:'TK',publicLawNumber:'BGBl III 2020/1'});
+add('RV','12a','Material',{...report,title:'Testgesetz – Erläuterungen',institution:'Parlament',shortTitle:'ErläutRV 1 BlgNR 27. GP'});
+add('SN','12.12','Stellungnahme',{...report,title:'Teststellungnahme',creators:[org],shortTitle:'1/SN-1/ME 27. GP'});
+add('COM','12.19','Material',report);
+add('SWD','12.19','Material',{...report,shortTitle:'SWD(2020) 2 final'});
+add('Web','13a','Web lang',web);
+add('WebK','13.8','Web kurz',{...post,websiteTitle:'example.org'},true);
+add('Anonym','14.2','Web kurz',{...post,creators:[],websiteTitle:'example.org'});
+add('Blog','13.10','Web kurz',{...post,itemType:'blogPost',creators:[org],blogTitle:'example.org'},true);
+add('Zeitung','13.10','Web kurz',{...post,itemType:'newspaperArticle',publicationTitle:'Testblatt',extra:web.extra+'\ncontainer-title-short: example.org'},true);
+add('Diss','13.12','Hochschulschrift',{...work,itemType:'thesis',thesisType:'Diss',university:'Testuniversität'},true);
+add('WP','13.13','Arbeit',paper,true);
+add('Reihe','13.13','Reihenarbeit',{...paper,series:'Test Papers',seriesNumber:'14'},true);
+add('Pre','13.14','Arbeit',{...paper,genre:'Preprint',DOI:'10.0000/probe',url:'https://example.org/pre'},true);
+add('MS','13.15','Manuskript',{...work,itemType:'manuscript',manuscriptType:'unveröffentlichtes Manuskript 2025'},true);
+add('Rede','13.15','Vortrag',{...work,itemType:'presentation',presentationType:'Vortrag, Wien 15.05.2025',creators:[person('Test','presenter')]},true);
+add('Ton','15.5','Unbekannt',{itemType:'audioRecording',title:'Testton',date:'2025',creators:[person('Test','performer')]});
+add('RisNotiz','9.6','RIS',{...cases.RIS.input,uri:'urn:example:RisNotiz',abstractNote:'',dateDecided:'2025-02-01'});
+add('Fremd','15.5','Unbekannt',{itemType:'document',title:'Sonstiges Dokument',type:'Auskunft'});
+add('Autorenlos','13.9','Web lang',{...web,title:'Häufige Fragen'});
+add('OhneK','13.9','Web lang',{...web,title:'Häufige Fragen',creators:[org]},true);
+add('Eigen','5.5','Kommentar',{...comment,creators:[author,person('Test','editor')]},true);
+add('Reihe0','13.13','Reihenarbeit',{...paper,series:'Test Papers'},true);
+add('PreURL','13.14','Arbeit',{...paper,genre:'Preprint',url:'https://example.org/pre'},true);

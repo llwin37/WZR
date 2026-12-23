@@ -1,0 +1,4 @@
+interface:
+  display_name: "WZR-Schlussprüfung"
+  short_description: "Fußnoten und Literaturverzeichnis nach WZR prüfen"
+  default_prompt: "Prüfe mit $wzr-pruefung die Nachweise meiner Word-Kopie."

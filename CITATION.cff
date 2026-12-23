@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: >-
+  Bitte zitieren Sie die verwendete Fassung der Wiener Zitierregeln mit der einschlägigen Randziffer.
+type: software
+date-released: "2026-12-23"
+repository-code: "https://github.com/llwin37/WZR"
+title: "Wiener Zitierregeln (WZR)"
+version: "1.0"
+doi: "10.5281/zenodo.25570007"
+authors:
+  - family-names: Winkelbauer
+    given-names: Leonhard
+abstract: >-
+  Zitierstil, Ausfüllhilfe und Prüfwerkzeuge für juristische Fußnoten
+  und Literaturverzeichnisse nach den Wiener Zitierregeln.
+keywords:
+  - Rechtswissenschaft
+  - Österreich
+  - Zitierregeln
+  - Zotero
+  - CSL
+preferred-citation:
+  type: standard
+  title: "Wiener Zitierregeln (WZR)"
+  version: "1.0"
+  doi: "10.5281/zenodo.25570007"
+  year: 2026
+  license: CC-BY-4.0
+  authors:
+    - family-names: Winkelbauer
+      given-names: Leonhard
+  languages:
+    - de
