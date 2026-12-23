@@ -27,7 +27,27 @@ Der Stil hat eine eigene Kennung. Ältere Dokumente behalten ihre bisherige Zuor
 
 Das [Gesamtpaket WZR 1.0](https://github.com/llwin37/WZR/releases/download/v1.0.0/WZR-1.0.zip) enthält alle 29 Dateien dieser Fassung. Wer diese Anleitung im entpackten Ordner liest, besitzt bereits das vollständige Paket.
 
-Die [Feldhinweise](WZR-Zotero.md) ergänzen die Ausfüllhilfe um Sonderfälle. Die optionalen Anleitungen für [Import](skills/wzr-import/SKILL.md) und [Schlussprüfung](skills/wzr-pruefung/SKILL.md) beschreiben die Prüfung eines vorbereiteten Eintrags und einer DOCX-Kopie. Beide benötigen Zugriff auf das Regelwerk und die Ausfüllhilfe. Beispiele für einen Hinweis auf die Anwendung der WZR stehen in Rz 16.5.
+Die [Feldhinweise](WZR-Zotero.md) ergänzen die Ausfüllhilfe um Sonderfälle. Beispiele für einen freiwilligen Hinweis auf die Anwendung der WZR stehen in [Rz 16.5](WZR.md#16-anwendung-und-nachweis-der-fassung).
+
+## Optionale Skills für KI-Assistenten
+
+Ein Skill ist eine Arbeitsanleitung für einen KI-Assistenten. Das Gesamtpaket enthält zwei solcher Anleitungen mit kleinen Prüfprogrammen. Der Zitierstil funktioniert auch ohne sie.
+
+Das ZIP entpacken und den Projektordner im KI-Assistenten öffnen. Für den jeweiligen Auftrag die unten verlinkte `SKILL.md` als Anleitung angeben. Der Assistent braucht außerdem Zugriff auf das [Regelwerk](WZR.md) und die [Feldhinweise](WZR-Zotero.md).
+
+### Quellen für Zotero vorbereiten
+
+Der [Import-Skill](skills/wzr-import/SKILL.md) hilft bei der Recherche, der Wahl der Eintragsart und der Zuordnung zu den Zotero-Feldern. Mit Zugriff auf die Zielbibliothek kann der Assistent auch nach Dubletten suchen. Ohne Schreibzugriff lässt sich ein Eintragsentwurf erstellen.
+
+> Bereite mit `wzr-import` den beigefügten Aufsatz für Zotero vor. Zeige mir die Feldbelegung, belege die bibliografischen Angaben und kennzeichne offene Fragen. Speichere noch nichts.
+
+### Eine Arbeit vor der Abgabe prüfen
+
+Der [Prüf-Skill](skills/wzr-pruefung/SKILL.md) leitet den Abgleich von Fußnoten, Abkürzungen und Literaturverzeichnis an. Dafür eine Kopie der Word-Datei mit intakten Zotero-Feldern verwenden. Bei einer PDF kann der Assistent nur die sichtbaren Nachweise beurteilen.
+
+> Prüfe mit `wzr-pruefung` die beigefügte Word-Kopie. Nenne für jeden Befund die Fundstelle, die WZR-Randziffer und einen Korrekturvorschlag. Gib an, ob ich die Änderung in Zotero oder in Word vornehmen soll.
+
+Für die optionalen Prüfprogramme ist Python 3 erforderlich. Sie lesen einen Eintragsentwurf oder eine DOCX-Kopie und verändern die Eingaben nicht. Ob eine Quelle die zitierte Aussage tatsächlich trägt, ist am Original zu prüfen.
 
 ## Zitierempfehlung
 
