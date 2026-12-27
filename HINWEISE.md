@@ -1,10 +1,10 @@
 # Quellen und Lizenzen
 
-**WZR 1.0 vom 23.12.2026**
+**WZR 1.1 vom 27.12.2026**
+
+DOI [10.5281/zenodo.25685116](https://doi.org/10.5281/zenodo.25685116)
 
 Autor der Wiener Zitierregeln ist Leonhard Winkelbauer.
-
-DOI [10.5281/zenodo.25570007](https://doi.org/10.5281/zenodo.25570007)
 
 | Bestandteil | Herkunft | Lizenz |
 |---|---|---|
@@ -13,7 +13,7 @@ DOI [10.5281/zenodo.25570007](https://doi.org/10.5281/zenodo.25570007)
 | Optionale Hilfen samt Anweisungen, Konfiguration und Skripten in `skills/` | Projektspezifische Abläufe für Erfassung und Schlussprüfung | [MIT](https://opensource.org/license/mit) |
 | Prüfprogramme, synthetische Testdaten und Erwartungsprotokolle in `scripts/`, `tests/` und `docs/` | Eigene Testfälle und damit ermittelte Ergebnisse | [MIT](https://opensource.org/license/mit) |
 
-Die [Lizenzübersicht](LICENSE.md) ordnet die vollständigen Vertragstexte den einzelnen Bestandteilen zu. Die [Zitiermetadaten](CITATION.cff) nennen das Regelwerk als bevorzugten Nachweis für die Fassung 1.0.
+Die [Lizenzübersicht](LICENSE.md) ordnet die vollständigen Vertragstexte den einzelnen Bestandteilen zu. Die [Zitiermetadaten](CITATION.cff) nennen das Regelwerk als bevorzugten Nachweis.
 
 ## Fachlicher Ausgangspunkt
 

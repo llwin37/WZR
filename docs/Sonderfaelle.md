@@ -1,4 +1,4 @@
-# WZR 1.0 – Sonderfälle
+# WZR 1.1 – Sonderfälle
 
 Die [Eingaben und Erwartungen](../tests/sonderfaelle.mjs) prüfen auch unmittelbare und spätere Wiederholung. 6.14 zeigt vor der Schlussprüfung die Seitenangabe am Kettenende. Die zweite Tabelle enthält beabsichtigte Fehler. Weitere Gruppenproben prüfen 1.2, 10.12 und 14.3–8.
 
@@ -10,10 +10,22 @@ Die [Eingaben und Erwartungen](../tests/sonderfaelle.mjs) prüfen auch unmittelb
 | 2.1–6 | Start | – | <i>Test</i>, Probe, IRT 2025, 8 | <i>Test</i>, IRT 2025, 8 | <i>Test</i>, Probe, IRT 2025, 8 |
 | 4.4–6 | Jub | page 5 | <i>Zinn</i>, A, in FS 100 Jahre Probe (2025) 1 (5) | <i>Zinn</i> in FS 100 Jahre Probe 1 (5) | <i>Zinn</i>, A, in <i>Institut</i> (Hrsg), Sammeltest (2025) 1 |
 | 4.6 | FsOhneHrsg | – | <i>Zinn</i>, A, in FS Probe II (2025) 1 | <i>Zinn</i> in FS Probe II 1 | <i>Zinn</i>, A, in [FEHLER – Herausgeber fehlt] (Hrsg), Sammeltest (2025) 1 |
-| 5.10–18 | Einl | – | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>1.10</sup> Einl (Stand 2018, example.org) | <i>Test</i> in <i>Blau</i>, TR<sup>1.10</sup> Einl | <i>Blau</i> (Hrsg), Testrecht (example.org) |
-| 5.10–18 | Vorbem | page Anm 3 | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>1.11</sup> Vorbem zu Art 4 bis 8 Anm 3 (Stand 01.10.2018, example.org) | <i>Test</i> in <i>Blau</i>, TR<sup>1.11</sup> Vorbem zu Art 4 bis 8 Anm 3 | <i>Blau</i> (Hrsg), Testrecht (example.org) |
-| 5.10–18 | Fassung | page Abs 2 Rz 15 | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>1.11</sup> Art 4 Abs 2 Rz 15 (Stand 2020, example.org) | <i>Test</i> in <i>Blau</i>, TR<sup>1.11</sup> Art 4 Abs 2 Rz 15 | <i>Blau</i> (Hrsg), Testrecht (example.org) |
-| 5.10–18 | Stand | page Rz 42 FN 17 | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>1.10</sup> Art 8 Rz 42 FN 17 (Stand 2020, example.org) | <i>Test</i> in <i>Blau</i>, TR<sup>1.10</sup> Art 8 Rz 42 FN 17 | <i>Blau</i> (Hrsg), Testrecht (example.org) |
+| 5.10–18 | Einl | – | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>1.10</sup> Einl (Stand 2018, example.org) | <i>Test</i> in <i>Blau</i>, TR<sup>1.10</sup> Einl (Stand 2018) | <i>Blau</i> (Hrsg), Testrecht (example.org) |
+| 5.10–18 | Vorbem | page Anm 3 | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>1.11</sup> Vorbem zu Art 4 bis 8 Anm 3 (Stand 01.10.2018, example.org) | <i>Test</i> in <i>Blau</i>, TR<sup>1.11</sup> Vorbem zu Art 4 bis 8 Anm 3 (Stand 01.10.2018) | <i>Blau</i> (Hrsg), Testrecht (example.org) |
+| 5.10–18 | Fassung | page Abs 2 Rz 15 | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>1.11</sup> Art 4 Abs 2 Rz 15 (Stand 2020, example.org) | <i>Test</i> in <i>Blau</i>, TR<sup>1.11</sup> Art 4 Abs 2 Rz 15 (Stand 2020) | <i>Blau</i> (Hrsg), Testrecht (example.org) |
+| 5.10–18 | Stand | page Rz 42 FN 17 | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>1.10</sup> Art 8 Rz 42 FN 17 (Stand 2020, example.org) | <i>Test</i> in <i>Blau</i>, TR<sup>1.10</sup> Art 8 Rz 42 FN 17 (Stand 2020) | <i>Blau</i> (Hrsg), Testrecht (example.org) |
+| 5.6 | AutorDruck | page Rz 2 | <i>Zinn</i>, Testrecht<sup>3</sup> (2025) § 15 Rz 2 | <i>Zinn</i>, TR<sup>3</sup> § 15 Rz 2 | <i>Zinn</i>, Testrecht<sup>3</sup> (2025) |
+| 5.2 | AutorBekannt | page Rz 2 | <i>Zinn</i>, Testrecht<sup>3</sup> (2025) § 15 Rz 2 | <i>Zinn</i><sup>3</sup> § 15 Rz 2 | <i>Zinn</i>, Testrecht<sup>3</sup> (2025) |
+| 1.1, 5.6 | AutorTeam | page Rz 2 | <i>Zinn</i>/<i>Blau</i>/<i>Grün</i>/<i>Weiß</i>, Testrecht<sup>3</sup> (2025) § 15 Rz 2 | <i><i>Zinn</i> <span style="font-style:normal;">et al</span></i>, TR<sup>3</sup> § 15 Rz 2 | <i>Zinn</i>/<i>Blau</i>/<i>Grün</i>/<i>Weiß</i>, Testrecht<sup>3</sup> (2025) |
+| 5.11 | AutorOnline | page Rz 2 | <i>Zinn</i>, Testrecht<sup>1.10</sup> § 15 Rz 2 (Stand 10/2026, example.org) | <i>Zinn</i>, TR<sup>1.10</sup> § 15 Rz 2 (Stand 10/2026) | <i>Zinn</i>, Testrecht (example.org) |
+| 5.11 | OnlineOhneVersion | – | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht Art 4 (Stand 10/2026, example.org) | <i>Test</i> in <i>Blau</i>, TR Art 4 (Stand 10/2026) | <i>Blau</i> (Hrsg), Testrecht (example.org) |
+| 5.12 | AutorOnlineAuflage | – | <i>Zinn</i>, Testrecht<sup>3</sup> § 15 (example.net) | <i>Zinn</i>, TR<sup>3</sup> § 15 | <i>Zinn</i>, Testrecht (example.net) |
+| 5.19–22 | AutorLfg | page Rz 2 | <i>Zinn</i>, Testrecht<sup>3</sup> § 15 Rz 2 (42. Lfg, Stand 10/2026) | <i>Zinn</i>, TR<sup>3</sup> § 15 Rz 2 (42. Lfg, Stand 10/2026) | <i>Zinn</i>, Testrecht<sup>3</sup> (Loseblattwerk) |
+| 5.19–22 | NurLfg | page Rz 2 | <i>Zinn</i>, Testrecht<sup>3</sup> § 15 Rz 2 (42. Lfg) | <i>Zinn</i>, TR<sup>3</sup> § 15 Rz 2 (42. Lfg) | <i>Zinn</i>, Testrecht<sup>3</sup> (Loseblattwerk) |
+| 5.19–22 | NurStand | page Rz 2 | <i>Zinn</i>, Testrecht<sup>3</sup> § 15 Rz 2 (Stand 10/2026) | <i>Zinn</i>, TR<sup>3</sup> § 15 Rz 2 (Stand 10/2026) | <i>Zinn</i>, Testrecht<sup>3</sup> (Loseblattwerk) |
+| 5.9, 5.21 | DigitalLfg | – | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>3</sup> § 15 (42. Lfg, Stand 10/2026) | <i>Test</i> in <i>Blau</i>, TR<sup>3</sup> § 15 (42. Lfg, Stand 10/2026) | <i>Blau</i> (Hrsg), Testrecht<sup>3</sup> (Loseblattwerk) |
+| 5.19 | BuchLfg | page 42 | <i>Zinn</i>, Testrecht<sup>3</sup> 42 (42. Lfg, Stand 10/2026) | <i>Zinn</i>, TR<sup>3</sup> 42 (42. Lfg, Stand 10/2026) | <i>Zinn</i>, Testrecht<sup>3</sup> (Loseblattwerk) |
+| 5.19 | BeitragLfg | page 5 | <i>Zinn</i>, A, in <i>Blau</i> (Hrsg), Sammeltest 1 (5) (42. Lfg, Stand 10/2026) | <i>Zinn</i> in <i>Blau</i> 1 (5) (42. Lfg, Stand 10/2026) | <i>Blau</i> (Hrsg), Sammeltest (Loseblattwerk) |
 | 6.9–20 | Band | section Pkt 3 | OGH 1 Ob 1/20a, Pkt 3, SZ 74/21 = SSt 72/2 | OGH 1 Ob 1/20a, Pkt 3, SZ 74/21 = SSt 72/2 | – |
 | 6.9–20 | Sammlung | section Pkt 3 | OGH 1 Ob 1/20a, Pkt 3, VfSlg 19.001 = VwSlg 12.345 A | OGH 1 Ob 1/20a, Pkt 3, VfSlg 19.001 = VwSlg 12.345 A | – |
 | 6.9–20 | Viele | section Pkt 3 | OGH 1 Ob 1/20a, Pkt 3, SZ 2020/1 = ZK 2020/2 (<i>Rot/Blau/Grau/Gelb</i>) = ZT 2021, 7 (abl <i>Test</i>) | OGH 1 Ob 1/20a, Pkt 3, SZ 2020/1 = ZK 2020/2 (<i>Rot/Blau/Grau/Gelb</i>) = ZT 2021, 7 (abl <i>Test</i>) | – |
@@ -116,7 +128,7 @@ Die [Eingaben und Erwartungen](../tests/sonderfaelle.mjs) prüfen auch unmittelb
 7. <i>Rot</i> in <i>Blau</i> (Hrsg), Testrecht (2025) Art 9; <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>2</sup> (2026) Art 4
 8. <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>1.10</sup> Art 4 Anm 3 (Stand 10/2018, example.org)
 9. <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>1.10</sup> Art 8 (Stand 2020, example.org); <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>1.11</sup> Art 4 (Stand 2020, example.org)
-10. <i>Test</i> in <i>Blau</i>, TR<sup>1.10</sup> Art 4 E 12
+10. <i>Test</i> in <i>Blau</i>, TR<sup>1.10</sup> Art 4 E 12 (Stand 10/2018)
 11. OGH 1 Ob 1/20a, <i>Licht</i>, SZ 2020/1 = ZK 2020, 7 (krit <i>Test/Blau</i>) (9 f)
 12. RIS-Justiz RS0000001 [T1–T3], zuletzt OGH 1 Ob 1/20a, Rz 8, SZ 2020/1
 13. EuGH C-1/20, C-3/20 und C-5/20, <i>Probe ua</i>, ECLI:EU:C:2020:1, Rn 42 und 47

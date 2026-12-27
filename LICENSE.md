@@ -1,10 +1,10 @@
 # Lizenzen der Wiener Zitierregeln (WZR)
 
-**Version 1.0 vom 23.12.2026**
+**Version 1.1 vom 27.12.2026**
+
+DOI [10.5281/zenodo.25685116](https://doi.org/10.5281/zenodo.25685116)
 
 © 2026 Leonhard Winkelbauer
-
-DOI [10.5281/zenodo.25570007](https://doi.org/10.5281/zenodo.25570007)
 
 Für jeden Bestandteil gilt die in der Tabelle angeführte Lizenz. Die Rechte Dritter an den Schriften bleiben unberührt.
 

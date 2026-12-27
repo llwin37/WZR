@@ -5,7 +5,7 @@ import {cases, person} from './faelle.mjs';
 import {integration, render} from './zotero.mjs';
 
 export function beispiele(xml, bib) {
-  const clean = s => s.replaceAll('**','').replaceAll('\u00a0',' ').replace(/\*([^*\n]+)\*/g,'<i>$1</i>').replaceAll('²','<sup>2</sup>');
+  const clean = s => s.replaceAll('**','').replaceAll('\u00a0',' ').replace(/\*([^*\n]+)\*/g,'<i>$1</i>').replaceAll('²','<sup>2</sup>').replaceAll('³','<sup>3</sup>');
   const rules = clean(fs.readFileSync('WZR.md','utf8'));
   const intro = clean(fs.readFileSync(fs.existsSync('EINSTIEG.md')?'EINSTIEG.md':'README.md','utf8'));
   const guide = clean(fs.readFileSync('WZR-Zotero.md','utf8'));
@@ -37,6 +37,14 @@ export function beispiele(xml, bib) {
   example(probe('K4','Rz 12','page',{shortTitle:'',extra:cases.K4.input.extra+'\nedition: 2'})[1]);
   const online={extra:cases.ON.input.extra.replace('status: 10/2018','status: 10/2026')};
   all('ON','Rz 12','page',online); both('ON','Rz 12','page',online);
+  const ak={type:'Autorenkommentar',creators:[person('Zinn')],extra:'container-title: Testrecht\npart-title: § 15\nedition: 3'};
+  const akProbe=(extra='',loc='Rz 2')=>probe('K4',loc,'page',{...ak,extra:ak.extra+extra},'Rz 5');
+  for(const s of akProbe().slice(0,2)) example(s,true);
+  example(probe('K4','Rz 5','page',{...ak,shortTitle:''})[1],true);
+  for(const s of akProbe('\nsupplement-number: 42\nstatus: 10/2026')) example(s,true);
+  for(const extra of ['\nsupplement-number: 42','\nstatus: 10/2026'])
+    example(probe('K4','Rz 2','page',{...ak,extra:ak.extra+extra})[1]);
+  example(probe('K4','Rz 3','page',{...ak,extra:ak.extra.replace('§ 15','§ 16')+'\nsupplement-number: 38\nstatus: 05/2024'})[1]);
   const [erst,,eintrag]=probe('K4','Rz 2'); example(erst); example(eintrag); example(probe('K8','Rz 2')[1]);
   both('AT');
   all('AT','','page',{shortTitle:'Testfall'});

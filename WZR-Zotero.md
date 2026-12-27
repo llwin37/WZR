@@ -1,8 +1,8 @@
 # WZR in Zotero erfassen
 
-Leonhard Winkelbauer, WZR Version 1.0 vom 23.12.2026. Geprüft mit Zotero 10.0.11, Schema 44. Lizenziert unter [CC BY 4.0](LICENSE.md).
+Leonhard Winkelbauer, WZR Version 1.1 vom 27.12.2026. Geprüft mit Zotero 10.0.11, Schema 44. Lizenziert unter [CC BY 4.0](LICENSE.md).
 
-DOI [10.5281/zenodo.25570007](https://doi.org/10.5281/zenodo.25570007)
+DOI [10.5281/zenodo.25685116](https://doi.org/10.5281/zenodo.25685116)
 
 Die [WZR](WZR.md) bestimmen die endgültige Form. Die Beispiele sind synthetisch und zeigen das Zitierziel. Der [Stil](wzr.csl) erzeugt die Nachweise. [Grundfälle](docs/Stilpruefung.md) und [Sonderfälle](docs/Sonderfaelle.md) dokumentieren die Ausgabe vor der Schlussprüfung.
 
@@ -28,7 +28,7 @@ Bei allen paginierten Beiträgen im Feld „Seiten“ **nur die Anfangsseite** e
 | Eintragsart und Erkennung | Pflichtangaben und Beispiel | Ergänzungen, Fehler und Word |
 |---|---|---|
 | Zeitschriftenartikel (2, 6.21) | Autor, Titel, Publikation, Zeitschriften-Abkürzung, Datum, Seiten. Etwa Test, Wer schützt Daten?, Zeitschrift für Kunstfälle, ZK, 2025, 8 | Ausgabe = Heft. Ohne Paginierung nur nach Prüfung statt der Anfangsseite in Extra `number: 47`. Keine Heftnummer als Ersatz. Fehlende Abkürzung ergibt [FEHLER – Zeitschriftenabkürzung fehlt]. Automatische Zeitschriftenabkürzungen für die Prüfung ausschalten. |
-| Buch (3, 5.6, 12.22) | Autor oder bei reinem Herausgeberwerk Herausgeber, Titel, Kurztitel, Datum. Etwa Zinn, Der Datentest, Datentest, 2025 | Band `IV/2a`, Auflage `2`. Erste Auflage leer lassen. Verlag, Ort, ISBN und Gesamtseiten als Metadaten. Fehlende Kurzform ergibt im Folgezitat [FEHLER – Kurztitel fehlt]. Auch Studien, publizierte Dissertationen und Kommentare ohne eigene Herausgeberschaft. |
+| Buch (3, 12.22) | Autor oder bei reinem Herausgeberwerk Herausgeber, Titel, Kurztitel, Datum. Etwa Zinn, Der Datentest, Datentest, 2025 | Band `IV/2a`, Auflage `2`. Erste Auflage leer lassen. Verlag, Ort, ISBN und Gesamtseiten als Metadaten. Fehlende Kurzform ergibt im Folgezitat [FEHLER – Kurztitel fehlt]. Auch Studien und publizierte Dissertationen. Autorenkommentare unter 5. |
 | Buchteil (4) | Autor, Titel des Beitrags, Herausgeber, Buchtitel, Datum, Seiten. Etwa Zinn, A, Blau, Sammeltest, 2025, 1 | Kurztitel **leer**. Auflage wie beim Buch. Bei Gliederung statt der Anfangsseite `§ 12` oder `Kap 2` im selben Feld. Fehlende Herausgeber bzw Buchtitel werden dort gemeldet, wo sie erscheinen müssten. |
 | Buchteil mit Kurztitel (4.4–4.6) | Alle Daten wie beim Buchteil und die vollständige Kurzbezeichnung `FS Probe II`, `GedS Probe` oder Jubiläumsbezeichnung | Jeder Kurztitel aktiviert die Sonderform. Automatisch importierte Beitragskurztitel prüfen. Herausgeber und Buchtitel bleiben für das LV nötig. |
 
@@ -44,9 +44,9 @@ Alle vier Formen kommen ins LV, jeweils lang ohne konkrete Stelle, bei Beiträge
 
 Für 2.4–2.6 mehrere Stellen gemeinsam eingeben, etwa `8 f, 12 ff`, `8–12`, `8 FN 32` oder `Rz 15 FN 32`. Bezeichnungen nur einmal. Das Komma nach Frage- oder Rufzeichen bei der Schlussprüfung beachten.
 
-## 5 Kommentare mit Herausgebern
+## 5 Kommentare und Loseblattwerke
 
-**Dokument** je Bestimmung, Bearbeiterteam und zitierter Fassung. Autor = Bearbeiter, Herausgeber separat, auch bei Personenidentität. Titel für die Suche mit Werk und Bestimmung bilden, etwa `Testrecht – Art 4`. Damit der Bearbeiter auch bei eingebetteten Quellen sichtbar ist, kann der Titel `Prüfer – Testwerk – Art 6` lauten. Bei mehreren Fassungen Auflage, Version bzw Stand zur Unterscheidung im Suchtitel ergänzen. Der Titel wird im Nachweis aus den getrennten Angaben ersetzt. Kurztitel `TR` oder bei bekannter Kurzform bewusst leer lassen.
+**Dokument** je Bestimmung, Team und zitierter Fassung. Bei Herausgeberkommentaren die Bearbeiter als Autoren, die Herausgeber separat erfassen, auch bei Personenidentität. „Art“ bleibt leer. Titel für die Suche mit Werk und Bestimmung bilden, etwa `Testrecht – Art 4`. Damit der Bearbeiter auch bei eingebetteten Quellen sichtbar ist, kann der Titel `Prüfer – Testwerk – Art 6` lauten. Bei mehreren Fassungen Auflage, Version bzw Stand zur Unterscheidung im Suchtitel ergänzen. Der Titel wird im Nachweis aus den getrennten Angaben ersetzt. Kurztitel `TR` oder bei bekannter Kurzform bewusst leer lassen.
 
 Klassisch (5.1–5.8) mit Datum `2025`. Für die zweite Auflage sieht Extra so aus.
 
@@ -56,7 +56,11 @@ part-title: Art 4
 edition: 2
 ```
 
-Die ersten beiden Zeilen sind immer erforderlich. Die Bestimmung kann auch „Vor § 16“, „Einl“ oder „Vorbem zu Art 4 bis 8“ lauten. Auflage ab 2 ergänzen. Für „WK² StGB“ den Kurztitel WK und zusätzlich `volume-title: StGB` eintragen. Das Feld „Art“ bleibt für die Dokumentart frei.
+Die ersten beiden Zeilen sind immer erforderlich. Die Bestimmung kann auch „Vor § 16“, „Einl“ oder „Vorbem zu Art 4 bis 8“ lauten. Auflage ab 2 ergänzen. Für „WK² StGB“ den Kurztitel WK und zusätzlich `volume-title: StGB` eintragen. Bei allgemein bekannten Kommentaren darf der Kurztitel nach 5.2 entfallen.
+
+**Autorenkommentar (5.6)** Für Druck, Online und Loseblatt „Art“ exakt mit `Autorenkommentar` befüllen, alle Werkautoren als Autoren eintragen und die Herausgeber leer lassen. Ohne „Art“ erwartet der Stil Herausgeber. Bei „Art“ und Herausgebern zugleich erscheint eine Fehlermeldung. Der Stil erkennt nur die Belegung von „Art“. Fremde Werte einschließlich alter Auflagenangaben vor der Verwendung prüfen. Keine automatische Umstellung vorhandener Bücher.
+
+*Zinn*, Testrecht³ (2025) § 15 Rz 2 → *Zinn*, TR³ § 15 Rz 5. Bei allgemein bekanntem Werk auch *Zinn*³ § 15 Rz 5.
 
 Eigenständiger Onlinekommentar (5.4, 5.9–5.18) mit vollständiger URL, sofern vorhanden. Extra enthält zusätzlich zwingend die Datenbank in `medium`. Beispiel mit freiwilliger Version und Stand
 
@@ -72,8 +76,28 @@ Stand ohne „Stand“ in der Genauigkeit der Quelle erfassen, auch `01.10.2018`
 
 - Word erhält nur `Abs 2 Rz 12`, `Rn 3` oder gar keine Stelle. Art 4 bleibt in Zotero. Im Zitierdialog die Artikelnummer voranstellen, etwa `Art 4 Testrecht Test` bzw `Art 8 Testrecht Test`. Eine Zahl am Ende grenzte die Treffer im Test nicht ein. Gewählte Fassung in der Vorschau prüfen (5.17).
 - Klassisch ergibt sich *Test* in *Blau* (Hrsg), Testrecht² (2025) Art 4 Rz 12 → *Test* in *Blau*, TR² Art 4 Rz 12.
-- Online ergibt sich *Test* in *Blau* (Hrsg), Testrecht<sup>1.10</sup> Art 4 Rz 12 (Stand 10/2026, example.org) → *Test* in *Blau*, TR<sup>1.10</sup> Art 4 Rz 12.
-- Im LV je gedrucktem Gesamtwerk und Auflage nur ein Eintrag unter den Herausgebern. Online je Werk und Datenbank einmal, ohne Einzelstand und Version. Zotero zitiert jedes neue Dokument einmal lang. Bei der Schlussprüfung nur die erste Langform je Auflage behalten, online je Version, ersatzweise je Auflage. Ein bloßer Standwechsel genügt nicht für eine neue Langform. Version 1.10 und 1.11 werden jeweils einmal lang zitiert, ergeben aber nur einen LV-Eintrag je Werk und Datenbank (5.15, 5.18).
+- Online ergibt sich *Test* in *Blau* (Hrsg), Testrecht<sup>1.10</sup> Art 4 Rz 12 (Stand 10/2026, example.org) → *Test* in *Blau*, TR<sup>1.10</sup> Art 4 Rz 12 (Stand 10/2026).
+- Im Folgezitat und bei direkter Wiederholung bleibt der Stand erhalten. Die Datenbank entfällt immer. Ohne Stand entfällt im Folgezitat die ganze Klammer.
+
+### Loseblattwerke (5.19–5.22)
+
+Auch bei Datenbankzugang zum Loseblattwerk die URL getrennt aufbewahren. `medium` und `version` leer lassen. Kein Jahr des Grundwerks im Nachweis. Beispiel für „Art“ = `Autorenkommentar`, Autor Zinn, Kurztitel TR und Titel `Testrecht – § 15 – 42. Lfg`
+
+```text
+container-title: Testrecht
+part-title: § 15
+edition: 3
+supplement-number: 42
+status: 10/2026
+```
+
+Die Nummer der Lieferung ohne Punkt und ohne „Lfg“ eintragen. `status` enthält den Stand des zitierten Teils wie beim Onlinekommentar. Eine fehlende Angabe weglassen. Bei alleinigem Stand ohne Datenbank die Publikationsform prüfen. Bei Büchern und Beiträgen ist `status` für diesen Bearbeitungsstand reserviert. Fehlen beide Angaben, ist eine automatische Erkennung nicht möglich. Dann das Werk anhand der Quelle prüfen und den Verzeichniseintrag bei der Schlussprüfung ergänzen. Für Loseblattwerke ohne kommentierte Norm die passende Buch- oder Beitragsform mit den beiden letzten Extra-Zeilen verwenden.
+
+*Zinn*, Testrecht³ § 15 Rz 2 (42. Lfg, Stand 10/2026) → *Zinn*, TR³ § 15 Rz 5 (42. Lfg, Stand 10/2026). Im LV *Zinn*, Testrecht³ (Loseblattwerk).
+
+### Schlussprüfung (5.8, 5.15, 5.18 und 5.22)
+
+Zotero gibt zunächst je Eintrag ein Langzitat und einen LV-Eintrag aus. Je Werk und Auflage die erste Langform behalten. Online je Datenbank und Version, ersatzweise je Datenbank und Auflage, einmal lang zitieren. Ein anderer Stand oder eine andere Lieferung allein genügt dafür nicht. Auch beim Kürzen Stand und Lieferung beibehalten. Im LV je Werk und Auflage unter den Herausgebern mit „(Hrsg)“ oder unter den Werkautoren zusammenführen, online nur je Werk und Datenbank. Verschiedene Fassungen getrennt erfassen.
 
 ## 6–9 Gerichtsentscheidung
 

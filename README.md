@@ -1,18 +1,20 @@
 # Wiener Zitierregeln (WZR)
 
-**Version 1.0 vom 23.12.2026**
+**Version 1.1 vom 27.12.2026**
 
-DOI [10.5281/zenodo.25570007](https://doi.org/10.5281/zenodo.25570007)
+DOI [10.5281/zenodo.25685116](https://doi.org/10.5281/zenodo.25685116)
 
-Die Wiener Zitierregeln (WZR) sind ein technologieneutraler Zitierstandard für die deutschsprachige Rechtswissenschaft mit Schwerpunkt auf der österreichischen Zitierpraxis. In 217 Randziffern regeln sie den Nachweis von Literatur, Judikatur, Rechtsvorschriften, Materialien und Internetquellen. Beispiele zeigen, wie sich Erstzitat, Folgezitat und Eintrag im Literaturverzeichnis unterscheiden.
+[Neueste archivierte Fassung](https://doi.org/10.5281/zenodo.25570006)
 
-Das **Regelwerk** lässt sich von Hand anwenden. Für Zotero stehen der **Zitierstil** wzr.csl und eine **Ausfüllhilfe** mit 24 Beispielen zur Verfügung. Das Gesamtpaket enthält außerdem die Textfassung des Regelwerks, Feldhinweise, optionale Hilfen für Import und Schlussprüfung sowie Testfälle. Wer eine Regel zitiert, nennt die verwendete Fassung und die einschlägige Randziffer.
+Die Wiener Zitierregeln (WZR) sind ein technologieneutraler Zitierstandard für die deutschsprachige Rechtswissenschaft mit Schwerpunkt auf der österreichischen Zitierpraxis. In 221 Randziffern regeln sie den Nachweis von Literatur, Judikatur, Rechtsvorschriften, Materialien und Internetquellen. Beispiele zeigen, wie sich Erstzitat, Folgezitat und Eintrag im Literaturverzeichnis unterscheiden.
+
+Das **Regelwerk** lässt sich von Hand anwenden. Für Zotero stehen der **Zitierstil** wzr.csl und eine **Ausfüllhilfe** mit 26 Beispielen zur Verfügung. Das Gesamtpaket enthält außerdem die Textfassung des Regelwerks, Feldhinweise, optionale Hilfen für Import und Schlussprüfung sowie Testfälle. Wer eine Regel zitiert, nennt die verwendete Fassung und die einschlägige Randziffer.
 
 | Einstieg | Inhalt |
 |---|---|
-| [Regelwerk als PDF](WZR-Regelwerk.pdf) oder [als Text](WZR.md) | 217 Randziffern mit Übersicht nach Werkart und Beispielen für Erst- und Folgezitate |
+| [Regelwerk als PDF](WZR-Regelwerk.pdf) oder [als Text](WZR.md) | 221 Randziffern mit Übersicht nach Werkart und Beispielen für Erst- und Folgezitate |
 | [Zotero-Stil](wzr.csl) | Fußnoten und Literaturverzeichnis in Word |
-| [Ausfüllhilfe als PDF](WZR-Ausfuellhilfe.pdf) | 24 Beispiele mit Zotero-Feldern, Stellenangabe in Word und Zitierform |
+| [Ausfüllhilfe als PDF](WZR-Ausfuellhilfe.pdf) | 26 Beispiele mit Zotero-Feldern, Stellenangabe in Word und Zitierform |
 | [Gesamtpaket](#gesamtpaket) | Regelwerk, Stil, Ausfüllhilfe, ergänzende Anleitungen und Tests |
 
 [Änderungen](VERSIONEN.md), [Zitierempfehlung](#zitierempfehlung), [Quellen](HINWEISE.md) und [Lizenzen](LICENSE.md)
@@ -23,11 +25,9 @@ Das **Regelwerk** lässt sich von Hand anwenden. Für Zotero stehen der **Zit
 2. In Zotero unter **Einstellungen** den Bereich **Zitieren** öffnen. Über **Stil aus Datei hinzufügen** die Datei `wzr.csl` auswählen.
 3. In Word im Reiter **Zotero** die **Dokumenteinstellungen** öffnen. „Wiener Zitierregeln (WZR)“ und Fußnoten auswählen. Die übliche Word-Integration von Zotero genügt.
 
-Der Stil hat eine eigene Kennung. Ältere Dokumente behalten ihre bisherige Zuordnung. Einen Wechsel zuerst an einer Kopie prüfen.
-
 ## Gesamtpaket
 
-Das [Gesamtpaket WZR 1.0](https://github.com/llwin37/WZR/releases/download/v1.0.0/WZR-1.0.zip) enthält alle 29 Dateien dieser Fassung. Wer diese Anleitung im entpackten Ordner liest, besitzt bereits das vollständige Paket.
+Das [Gesamtpaket WZR 1.1](https://github.com/llwin37/WZR/releases/download/v1.1.0/WZR-1.1.zip) enthält alle 29 Dateien dieser Fassung. Wer diese Anleitung im entpackten Ordner liest, besitzt bereits das vollständige Paket.
 
 Die [Feldhinweise](WZR-Zotero.md) ergänzen die Ausfüllhilfe um Sonderfälle. Beispiele für einen freiwilligen Hinweis auf die Anwendung der WZR stehen in [Rz 16.5](WZR.md#16-anwendung-und-nachweis-der-fassung).
 
@@ -55,11 +55,11 @@ Für die optionalen Prüfprogramme ist Python 3 erforderlich. Sie lesen einen Ei
 
 Wer eine bestimmte Regel belegt, nennt die verwendete Fassung und die einschlägige Randziffer.
 
-> *Winkelbauer*, Wiener Zitierregeln (WZR) – Version 1.0 (2026) Rz 5.18
+> *Winkelbauer*, Wiener Zitierregeln (WZR) – Version 1.1 (2026) Rz 5.18
 
-Im Folgezitat genügt *Winkelbauer*, WZR Version 1.0 Rz 5.18. Im Literaturverzeichnis entfällt die konkrete Randziffer. Die [Zitiermetadaten](CITATION.cff) nennen das Regelwerk als bevorzugte Quelle.
+Im Folgezitat genügt *Winkelbauer*, WZR Version 1.1 Rz 5.18. Im Literaturverzeichnis entfällt die konkrete Randziffer. Die [Zitiermetadaten](CITATION.cff) nennen das Regelwerk als bevorzugte Quelle.
 
-Wer lediglich die Zitierweise der eigenen Arbeit offenlegen möchte, kann nach [Rz 16.5](WZR.md#16-anwendung-und-nachweis-der-fassung) etwa „Zitiert nach WZR v1.0 (manuell)“ schreiben.
+Wer lediglich die Zitierweise der eigenen Arbeit offenlegen möchte, kann nach [Rz 16.5](WZR.md#16-anwendung-und-nachweis-der-fassung) etwa „Zitiert nach WZR v1.1 (manuell)“ schreiben.
 
 ## Eine erste Probe
 
@@ -76,11 +76,11 @@ Der Stil formatiert die erfassten Einträge. Er erkennt beispielsweise zwei getr
 |---|---|
 | 1.5–1.6 | Reihenfolge und Satzzeichen zwischen getrennten Nachweisen im Kontext prüfen. |
 | 2.2 | Einen überzähligen Beistrich nach einem titelabschließenden Frage- oder Rufzeichen entfernen. |
-| 5.8, 5.15, 5.18 | Erstnennung je Kommentarwerk und Auflage bzw Version bestimmen. Im Verzeichnis gedruckte Auflagen getrennt, Onlinekommentare je Werk und Datenbank einmal anführen. |
+| 5.6, 5.8, 5.15, 5.18–22 | Art „Autorenkommentar“ im Wortlaut prüfen. Die erste Langform je Werk und Auflage, online je Datenbank und Version oder ersatzweise Auflage behalten. Stand und Lieferung bei jeder Nennung erhalten. Im Verzeichnis Druck- und Loseblattwerke je Auflage, Onlinekommentare je Datenbank zusammenführen. |
 | 6.14 | Bei mehreren Veröffentlichungen die Einzelstelle der richtigen Fundstelle zuordnen und vor die Glosse setzen. |
 | 14.11, 15.1–4 | Manuelle Nachweise abgleichen, Leerzeichen schützen und die Verzeichnisvorlage kontrollieren. |
 
-Zuerst die Quelldaten oder die konkrete Stelle berichtigen und die Felder aktualisieren. Die dynamische Arbeitsfassung erhalten. Endgültige Satzkorrekturen in einer eigenen Kopie vornehmen.
+Zuerst die Quelldaten oder die konkrete Stelle berichtigen und die Felder aktualisieren. Die Dokumentfassung mit den aktiven Zotero-Feldern aufbewahren. Endgültige Satzkorrekturen in einer eigenen Kopie vornehmen.
 
 ## Rückmeldungen
 

@@ -1,4 +1,4 @@
-# WZR 1.0 – Prüfung des vollständigen Stils
+# WZR 1.1 – Prüfung des vollständigen Stils
 
 [wzr.csl](../wzr.csl) mit Zotero 10.0.11, citeproc-js 1.4.61, de-DE. Die automatisierten Proben verwenden synthetische Eingaben und die Programmmodule aus dem lokalen App-Archiv. Die [Zitierregeln](../WZR.md) beschreiben die endgültige Form.
 
@@ -95,7 +95,7 @@ Jeder Eintrag beginnt in einem frischen Prozessor. Die unmittelbare Wiederholung
 | K9 | page Rz 2 | <i>Rot</i> in <i>Blau</i> (Hrsg), Testrecht (2025) Art 9 Rz 2 | <i>Rot</i> in <i>Blau</i>, TR Art 9 Rz 2 | <i>Blau</i> (Hrsg), Testrecht (2025) |
 | K2 | page Rz 2 | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>2</sup> (2026) Art 4 Rz 2 | <i>Test</i> in <i>Blau</i>, TR<sup>2</sup> StGB Art 4 Rz 2 | <i>Blau</i> (Hrsg), Testrecht<sup>2</sup> (2026) |
 | Leer | page Rz 2 | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>4</sup> (2025) Art 4 Rz 2 | <i>Test</i> in <i>Blau</i><sup>4</sup> Art 4 Rz 2 | <i>Blau</i> (Hrsg), Testrecht<sup>4</sup> (2025) |
-| ON | page Rz 2 | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>1.10</sup> Art 4 Rz 2 (Stand 10/2018, example.org) | <i>Test</i> in <i>Blau</i>, TR<sup>1.10</sup> Art 4 Rz 2 | <i>Blau</i> (Hrsg), Testrecht (example.org) |
+| ON | page Rz 2 | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>1.10</sup> Art 4 Rz 2 (Stand 10/2018, example.org) | <i>Test</i> in <i>Blau</i>, TR<sup>1.10</sup> Art 4 Rz 2 (Stand 10/2018) | <i>Blau</i> (Hrsg), Testrecht (example.org) |
 | ON0 | page Rz 2 | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht Art 4 Rz 2 (example.org) | <i>Test</i> in <i>Blau</i>, TR Art 4 Rz 2 | <i>Blau</i> (Hrsg), Testrecht (example.org) |
 | ON2 | page Rz 2 | <i>Test</i> in <i>Blau</i> (Hrsg), Testrecht<sup>2</sup> Vor § 16 Rz 2 (example.org) | <i>Test</i> in <i>Blau</i>, TR<sup>2</sup> Vor § 16 Rz 2 | <i>Blau</i> (Hrsg), Testrecht (example.org) |
 | AT | paragraph 8 | OGH 1 Ob 1/20a, Rz 8, SZ 2020/1 | OGH 1 Ob 1/20a, Rz 8, SZ 2020/1 | – |

@@ -40,24 +40,56 @@ def check(item):
             r'(?i)^(?:S\.?\s*)?(?:[a-z]?\d+[a-z]?|[ivxlcdm]+)\s*(?:[-‐‑‒–—−,;]|bis\b|ff?\.?$)',
             str(item.get('pages') or '').strip()):
         issues.append('14.5 In „Seiten“ nur die Anfangsseite erfassen (2.3, 4.1)')
+    lieferung, stand = extra.get('supplement-number'), extra.get('status')
+    loseblatt = False
+    if typ in ('document','book','bookSection'):
+        online = typ=='document' and extra.get('medium')
+        loseblatt = bool(lieferung or (stand and not online))
+        if lieferung and not re.fullmatch(r'[1-9]\d*', lieferung):
+            issues.append('5.20 Lieferungsnummer ohne Punkt und Lfg eingeben, Sonderzählung prüfen')
+        if lieferung and (online or extra.get('version')):
+            issues.append('5.9 Loseblatt und Onlineangaben nicht vermischen')
+        if stand and re.match(r'(?i)^(stand\b|\d+\.\s*Lfg)',stand):
+            issues.append('5.13 Stand ohne Vorsatz oder Lieferung erfassen')
+        if stand and not lieferung and not online:
+            issues.append('5.20 Nur Stand vorhanden. Loseblattwerk bestätigen oder fehlende Datenbank prüfen')
+        if loseblatt and typ=='bookSection':
+            need('5.22','editor','bookTitle')
     if typ=='journalArticle':
         need('2.1','author','title','publicationTitle','journalAbbreviation','date')
         if not item.get('pages'):
             need('2.3','extra.number')
             issues.append('2.3 Fehlende Paginierung an der Quelle bestätigen')
     elif typ=='book':
-        need('3.1','title','date','shortTitle')
+        need('3.1','title','shortTitle')
+        if not loseblatt:
+            need('3.1','date')
         if 'editor' not in roles:
             need('3.1','author')
     elif typ=='bookSection':
-        need('4.5','author','editor','title','bookTitle','date','pages')
+        need('4.5','author','editor','title','bookTitle','pages')
+        if not loseblatt:
+            need('4.5','date')
         if short:
             issues.append('4.4 Fest-, Jubiläums- oder Gedenkschrift bestätigen')
     elif typ=='document':
-        need('5.4','title','author','editor','extra.container-title','extra.part-title')
-        if not extra.get('medium'):
-            need('5.1','date')
-            if extra.get('version') or extra.get('status'):
+        need('5.4','title','author','extra.container-title','extra.part-title')
+        art = item.get('type','')
+        if extra.get('genre') or extra.get('type'):
+            issues.append('5.6 Art im nativen Feld bestätigen, widersprechende Extra-Schlüssel prüfen')
+        if art == 'Autorenkommentar':
+            if 'editor' in roles:
+                issues.append('5.6 Autorenkommentar und Herausgeber widersprechen einander')
+            if not short:
+                issues.append('5.2 Verzicht auf den Kurztitel nur bei allgemein bekanntem Werk bestätigen')
+        else:
+            if art:
+                issues.append('5.6 Unbekannte Art. Nur Autorenkommentar oder leer zulässig')
+            need('5.6','editor')
+        if not online:
+            if not loseblatt:
+                need('5.1','date')
+            if extra.get('version'):
                 issues.append('5.10 Datenbank fehlt oder Onlineangaben bei Druckwerk')
         # Art 4 und Art 42 dürfen nicht als dieselbe Suchbezeichnung durchgehen.
         if any(extra.get(k) and not re.search(r'(?<!\w)'+re.escape(extra[k])+r'(?!\w)', item.get('title',''))

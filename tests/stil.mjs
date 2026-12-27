@@ -147,7 +147,7 @@ assert.match(bibliography[0],/Apfel/);
 assert.match(bibliography[1],/Fragen zum Datenschutz/);
 assert.match(bibliography[2],/Zinn/);
 const output=[
-  '# WZR 1.0 – Prüfung des vollständigen Stils','',
+  '# WZR 1.1 – Prüfung des vollständigen Stils','',
   `[wzr.csl](../wzr.csl) mit Zotero ${version}, citeproc-js ${processor}, de-DE. Die automatisierten Proben verwenden synthetische Eingaben und die Programmmodule aus dem lokalen App-Archiv. Die [Zitierregeln](../WZR.md) beschreiben die endgültige Form.`,
   '','## Gemischtes Dokument','',
   ...notes.map((parts,i)=>(i+1)+'. '+parts.map(p=>p.html||p).join('')),
@@ -177,7 +177,7 @@ const special=documentData([
   [['Anhang','Pre']], ['Siehe auch Muster, Handbuch (2024) 9'], [['Lang']]
 ]);
 const report=[
-  '# WZR 1.0 – Sonderfälle','',
+  '# WZR 1.1 – Sonderfälle','',
   'Die [Eingaben und Erwartungen](../tests/sonderfaelle.mjs) prüfen auch unmittelbare und spätere Wiederholung. 6.14 zeigt vor der Schlussprüfung die Seitenangabe am Kettenende. Die zweite Tabelle enthält beabsichtigte Fehler. Weitere Gruppenproben prüfen 1.2, 10.12 und 14.3–8.','',
   '| WZR | ID | Stelle | Erst | Sofort und später | LV |','|---|---|---|---|---|---|',
   ...extraRows.map(x=>'| '+x.join(' | ')+' |'),'',

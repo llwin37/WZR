@@ -1,16 +1,16 @@
 # WZR – Wiener Zitierregeln
 
-DOI [10.5281/zenodo.25570007](https://doi.org/10.5281/zenodo.25570007)
+DOI [10.5281/zenodo.25685116](https://doi.org/10.5281/zenodo.25685116)
 
 Ein offener, technologieneutraler Zitierstandard für die Rechtswissenschaft.
 
-**Version 1.0**
+**Version 1.1**
 
 Leonhard Winkelbauer
 
 Die Wiener Zitierregeln (WZR) sind ein offener Zitierstandard für die deutschsprachige Rechtswissenschaft mit Schwerpunkt auf der österreichischen Zitierpraxis. Sie entwickeln bestehende juristische Zitierkonventionen weiter und schaffen eine einheitliche Grundlage für die manuelle, softwaregestützte und KI-gestützte Erstellung und Überprüfung wissenschaftlicher Nachweise. Das Regelwerk ist von Grund auf für die Anwendung durch Menschen und Maschinen konzipiert.
 
-**Zitiervorschlag:** *Winkelbauer*, Wiener Zitierregeln (WZR) – Version 1.0 (2026) Rz 5.18
+**Zitiervorschlag:** *Winkelbauer*, Wiener Zitierregeln (WZR) – Version 1.1 (2026) Rz 5.18
 
 ## Übersicht
 
@@ -19,7 +19,7 @@ Die Wiener Zitierregeln (WZR) sind ein offener Zitierstandard für die deutschsp
 | Aufsatz, Rezension, eigenständig zitierte Glosse | [2](#2-zeitschriftenbeiträge) | Beitragstitel entfällt | Ja |
 | Monografie oder Herausgeberwerk | [3](#3-monografien-und-herausgeberwerke) | Kurztitel statt Langtitel, Jahr entfällt | Ja |
 | Beitrag in einem Sammelwerk | [4](#4-beiträge-in-sammelwerken) | Titel entfallen, Beitrag wird über Herausgeber und Anfangsseite identifiziert | Ja |
-| Kommentierung | [5](#5-kommentare) | Bearbeiter und Bestimmung bleiben, Werk in Kurzform | Gesamtwerk |
+| Kommentierung | [5](#5-kommentare) | Werk in Kurzform, Bestimmung, Lieferung und Stand bleiben | Gesamtwerk |
 | Gerichtliche Entscheidung, Schlussantrag, Sondervotum oder Rechtssatz | [6](#6-österreichische-judikatur) bis [9](#9-ris-rechtssätze) | Grundzitat bleibt vollständig | Nein |
 | Rechtsvorschrift oder (internationaler) Vertrag | [10](#10-österreichische-rechtsvorschriften) und [11](#11-europäische-und-völkerrechtliche-rechtsquellen) | Kurzbezeichnung, allfälliger Fassungszusatz bleibt | Nein |
 | Material oder amtliches Dokument | [12](#12-materialien-und-amtliche-dokumente) | Nachweis bleibt gleich | Nein |
@@ -119,11 +119,11 @@ Die Wiener Zitierregeln (WZR) sind ein offener Zitierstandard für die deutschsp
 
 ## 5 Kommentare
 
-### Klassische Kommentare
+### Grundform und Autorenkommentare
 
-**5.1** Den Bearbeiter mit „in“ vor die Herausgeber setzen. Es folgen „(Hrsg)“, ein Beistrich, der Werktitel mit Auflage, das Jahr in Klammern, die kommentierte Bestimmung und die konkrete Stelle. Zur ersten Nennung des Gesamtwerks siehe 5.18.
+**5.1** Bei Kommentaren mit Herausgebern den Bearbeiter mit „in“ vor die Herausgeber setzen. Es folgen „(Hrsg)“, ein Beistrich, der Werktitel mit Auflage, das Jahr in Klammern, die kommentierte Bestimmung und die konkrete Stelle. Zur ersten Nennung des Gesamtwerks siehe 5.18.
 
-**5.2** Im Folgezitat bleiben Bearbeiter, Herausgeber, Kurztitel mit Auflage, Bestimmung und Stelle. „(Hrsg)“ entfällt. Bei bekannten Kommentaren darf der Kurztitel bewusst entfallen. Dann entfällt auch der Beistrich und die Auflage schließt an den letzten Herausgebernamen an.
+**5.2** Im Folgezitat bleiben Bearbeiter, Herausgeber, Kurztitel mit Auflage, Bestimmung und Stelle. „(Hrsg)“ entfällt. Bei allgemein bekannten Kommentaren darf der Kurztitel bewusst entfallen. Dann entfällt auch der Beistrich und die Auflage schließt an den letzten Herausgebernamen an.
 
 | Verwendung | Beispiel |
 |---|---|
@@ -134,47 +134,70 @@ Die Wiener Zitierregeln (WZR) sind ein offener Zitierstandard für die deutschsp
 
 **5.3** Bei einer werkseigenen Kurzform mit Nachsatz steht die Auflage unmittelbar nach dem Kurztitel. Den Nachsatz durch ein Leerzeichen absetzen, etwa „WK² TGB“. Die Auflage nur einmal anführen.
 
-**5.4** Bei klassischen und eigenständigen Onlinekommentaren jeden kommentierten Artikel oder Paragraphen gesondert mit Bearbeiter, Werk und Auflage bzw Version erfassen, auch bei gleichem Bearbeiter, gleicher Version und gleichem Stand. Verschiedene herangezogene Fassungen derselben Kommentierung getrennt halten.
+**5.4** Jede kommentierte Bestimmung gesondert mit Bearbeiter bzw Autor, Werk und verwendeter Fassung erfassen. Das gilt auch bei gleichem Team und Stand. Verschiedene herangezogene Fassungen derselben Kommentierung getrennt halten.
 
 **5.5** Wer zugleich Bearbeiter und Herausgeber ist, wird in beiden Rollen genannt. Kein „ders“.
 
-**5.6** Von einer oder mehreren Personen verfasste Kommentare ohne gesonderte Herausgeberschaft wie Monografien behandeln (3).
+**5.6** Kommentare ohne gesonderte Herausgeberschaft (Autorenkommentare) unter den Autoren wie Monografien zitieren (3). Bei allgemein bekannten Werken darf der Kurztitel nach 5.2 entfallen. Für die Erfassung gilt 5.4, für Onlinekommentare und Loseblattwerke gelten die jeweiligen Sonderregeln.
+
+> *Zinn*, Testrecht³ (2025) § 15 Rz 2
+> *Zinn*, TR³ § 15 Rz 5
+> *Zinn*³ § 15 Rz 5
 
 **5.7** An die Bestimmung nur die weitere Stelle anschließen, etwa Abs 2 Rz 15, Rn 42, Anm 3, E 12 oder Rz 42 FN 17. Keine Klammern ergänzen.
 
-**5.8** Im Literaturverzeichnis je Gesamtwerk und Auflage einen Eintrag unter den Herausgebern mit „(Hrsg)“ bilden. Bearbeiter und einzelne Vorschriften entfallen.
+**5.8** Im Literaturverzeichnis je Gesamtwerk und Auflage einen Eintrag unter den Herausgebern mit „(Hrsg)“, bei Autorenkommentaren unter den Autoren bilden. Einzelne Bearbeiter und Bestimmungen entfallen.
 
 ### Eigenständige Onlinekommentare
 
-**5.9** Maßgeblich ist die Publikationsform. Eine Datenbankausgabe eines gedruckten Kommentars folgt weiterhin 5.1–5.8.
+**5.9** Maßgeblich ist die Publikationsform. Auch bei Datenbankzugang gelten für Druckkommentare 5.1–5.8, für Loseblattwerke ergänzend 5.19–5.22.
 
 **5.10** Im Erstzitat eines eigenständigen Onlinekommentars entfällt das Erscheinungsjahr. Stand und Datenbank stehen in einer gemeinsamen Klammer am Ende, nach der konkreten Stelle.
 
-**5.11** Im Folgezitat nach 5.2 Stand und Datenbank weglassen. Das gilt auch ohne Versions- und Auflagenangabe.
+**5.11** Im Folgezitat den Stand der Kommentierung in Klammern nach der konkreten Stelle angeben. Die Datenbank entfällt. Fehlt der Stand, entfällt auch die Klammer.
 
 **5.12** Die vollständige Versionsbezeichnung einschließlich Punkten und Endnullen hochstellen. 1.10 und 1.1 bleiben unterscheidbar. Fehlt die Version, gegebenenfalls die Auflage verwenden. Fehlen beide, entfällt die Hochstellung.
 
-**5.13** Den Stand so genau wiedergeben wie die Quelle, etwa „Stand 01.10.2026“, „Stand 10/2026“ oder „Stand 2026“. Ohne Stand enthält die Klammer nur die Datenbank. Kein Abrufdatum ergänzen.
+**5.13** Den Stand der Kommentierung so genau wiedergeben wie die Quelle, etwa „Stand 01.10.2026“, „Stand 10/2026“ oder „Stand 2026“. Ohne Stand im Erstzitat nur die Datenbank einklammern. Kein Abrufdatum ergänzen.
 
 **5.14** Als Datenbankbezeichnung grundsätzlich die Domain ohne Protokoll und Pfad verwenden. Eine eigens gewählte Bezeichnung unverändert übernehmen. Den vollständigen Link gesondert aufbewahren.
 
-**5.15** Im Verzeichnis das Gesamtwerk je Datenbank einmal anführen. Bearbeiter, Bestimmungen, Versionen und individuelle Bearbeitungsstände entfallen.
+**5.15** Im Verzeichnis das Gesamtwerk je Datenbank einmal unter den Namen nach 5.8 anführen. Bestimmungen, Versionen, Auflagen und einzelne Bearbeitungsstände entfallen.
 
 | Verwendung | Beispiel |
 |---|---|
 | Erstzitat | *Test* in *Blau* (Hrsg), Testrecht<sup>1.10</sup> Art 4 Rz 12 (Stand 10/2026, example.org) |
-| Folgezitat | *Test* in *Blau*, TR<sup>1.10</sup> Art 4 Rz 12 |
+| Folgezitat | *Test* in *Blau*, TR<sup>1.10</sup> Art 4 Rz 12 (Stand 10/2026) |
 | Literaturverzeichnis | *Blau* (Hrsg), Testrecht (example.org) |
 
 ### Bestimmung und Zitierfolge
 
-**5.16** Die Bezeichnung der Kommentierung kann auch „Vor § 16“, „Einl“ oder „Vorbem zu Art 4 bis 8“ lauten. Sie bleibt ohne weitere Stelle stehen. Im Online-Erstzitat folgt dann unmittelbar die Klammer nach 5.10.
+**5.16** Auch „Vor § 16“, „Einl“ oder „Vorbem zu Art 4 bis 8“ sind mögliche Bestimmungen. Fehlt die weitere Stelle, folgt eine allfällige Klammer nach 5.10, 5.11 oder 5.19 unmittelbar auf die Bestimmung.
 
 **5.17** Bei der Auswahl Bearbeiter, Werk, Bestimmung und Fassung abgleichen. Die Bestimmung erscheint im Nachweis genau einmal.
 
-**5.18** Je Gesamtwerk und Auflage die erste Nennung lang zitieren. Für weitere Bestimmungen desselben Werks genügt die Kurzform, auch wenn der Bearbeiter wechselt. Bei Onlinekommentaren zählt die Version, ersatzweise die Auflage nach 5.12. Ein geänderter Stand allein löst kein neues Langzitat aus. Bei einem Wechsel von 1.10 auf 1.11 beide Versionen je einmal lang zitieren. Für das Verzeichnis bleibt es bei 5.15.
+**5.18** Je Gesamtwerk und Auflage die erste Nennung lang zitieren. Für weitere Bestimmungen genügt die Kurzform, auch wenn der Bearbeiter wechselt. Bei eigenständigen Onlinekommentaren je Datenbank und Version, ersatzweise je Datenbank und Auflage (5.12), einmal lang zitieren. Ein Wechsel des Stands oder der Lieferung allein löst kein neues Langzitat aus.
 
 Kann eine Literaturverwaltung die Nennungen zunächst nur nach Bearbeitern, Werk und Auflage oder nur je Einzelbeitrag unterscheiden, bei der Schlussprüfung überzählige Langformen kürzen. Im Zweifel zuerst die Identität des Werks klären.
+
+### Loseblattwerke
+
+**5.19** Bei Loseblattwerken die Lieferung und den Bearbeitungsstand der zitierten Kommentierung oder des herangezogenen Werkteils nach der konkreten Stelle in eine gemeinsame Klammer setzen. Die Auflage bleibt erhalten. Das Erscheinungsjahr des Grundwerks entfällt.
+
+**5.20** Die Lieferung mit der Ordnungszahl und „Lfg“ angeben. Nach einem Beistrich folgt der Stand nach 5.13. Fehlt eine Angabe, nur die vorhandene anführen. Maßgeblich ist die Lieferung des zitierten Teils. Eine spätere Lieferung des Gesamtwerks allein ändert dessen Stand nicht.
+
+**5.21** Lieferung und Stand auch im Folgezitat angeben.
+
+**5.22** Im Literaturverzeichnis das Gesamtwerk je Auflage einmal mit dem Zusatz „(Loseblattwerk)“ anführen. Einzelne Lieferungen und Bearbeitungsstände entfallen.
+
+| Verwendung | Beispiel |
+|---|---|
+| Erstzitat | *Zinn*, Testrecht³ § 15 Rz 2 (42. Lfg, Stand 10/2026) |
+| Folgezitat | *Zinn*, TR³ § 15 Rz 5 (42. Lfg, Stand 10/2026) |
+| Andere Bestimmung | *Zinn*, TR³ § 16 Rz 3 (38. Lfg, Stand 05/2024) |
+| Nur Lieferung | *Zinn*, TR³ § 15 Rz 2 (42. Lfg) |
+| Nur Stand | *Zinn*, TR³ § 15 Rz 2 (Stand 10/2026) |
+| Literaturverzeichnis | *Zinn*, Testrecht³ (Loseblattwerk) |
 
 ## 6 Österreichische Judikatur
 
@@ -630,7 +653,7 @@ Die Zeilen veranschaulichen alternative Publikationsformen. Bei mehreren tatsäc
 
 | Publikationsform | Angabe im Verzeichnis |
 |---|---|
-| Buch, regulär nachgewiesener Aufsatz, Sammelwerkbeitrag, klassischer Kommentar | keine DOI oder URL |
+| Buch, regulär nachgewiesener Aufsatz, Sammelwerkbeitrag, klassischer Kommentar, Loseblattwerk | keine DOI oder URL |
 | Eigenständiger Onlinekommentar | Datenbankbezeichnung nach 5.15 |
 | Preprint | dauerhafte URL, vorzugsweise DOI-Link |
 | Internetquelle mit Autor | vollständige URL mit Protokoll und Datum nach 13.4 |
@@ -638,7 +661,7 @@ Die Zeilen veranschaulichen alternative Publikationsformen. Bei mehreren tatsäc
 
 **14.10** Kein Schlusspunkt nach einem Verzeichniseintrag.
 
-**14.11** Nur Literatur aufnehmen, die in mindestens einer Fußnote tatsächlich zitiert wird. Auch manuell eingesetzte Belege zählen. Bloße Lektüre, Verknüpfungen und die Nennung als Glossator genügen dafür nicht. Eigenständig zitierte Glossen aufnehmen. Kommentare nach 5.8 und 5.15 zusammenführen. Verschiedene zitierte Auflagen getrennt führen.
+**14.11** Nur Literatur aufnehmen, die in mindestens einer Fußnote tatsächlich zitiert wird. Auch manuell eingesetzte Belege zählen. Bloße Lektüre, Verknüpfungen und die Nennung als Glossator genügen dafür nicht. Eigenständig zitierte Glossen aufnehmen. Kommentare und Loseblattwerke nach 5.8, 5.15 und 5.22 zusammenführen. Außer bei 5.15 verschiedene Auflagen getrennt führen.
 
 ### Beispiel für den Abgleich
 
@@ -687,7 +710,7 @@ Im Literaturverzeichnis stehen genau zwei Einträge. Der Kommentar steht unter d
 
 **16.5** Im Dokument kann auf die verwendete Fassung der WZR und die Art der Anwendung hingewiesen werden (16.1). Nur tatsächlich verwendete Hilfsmittel und Prüfschritte angeben.
 
-> Zitiert nach WZR v1.0 (manuell)
-> Zitiert nach WZR v1.0 (CSL-Version)
-> Zitiert nach WZR v1.0 (CSL-Version, KI-Prüfung)
-> Zitiert nach WZR v1.0 (KI-gestützt)
+> Zitiert nach WZR v1.1 (manuell)
+> Zitiert nach WZR v1.1 (CSL-Version)
+> Zitiert nach WZR v1.1 (CSL-Version, KI-Prüfung)
+> Zitiert nach WZR v1.1 (KI-gestützt)

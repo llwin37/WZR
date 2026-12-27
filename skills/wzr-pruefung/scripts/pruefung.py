@@ -24,7 +24,7 @@ def fields(note):
             if kind == 'begin':
                 depth += 1
                 if depth == 1:
-                    code = []
+                    code, shown = [], []
             elif kind == 'end':
                 depth -= 1
                 if not depth:
@@ -37,6 +37,7 @@ def fields(note):
                             if after_citation is not None:
                                 joins.append(''.join(rest[after_citation:]).strip())
                             after_citation = len(rest)
+                            obj['anzeige'] = ''.join(shown)
                             yield obj
                         except (ValueError, AttributeError):
                             after_citation = None
@@ -46,6 +47,8 @@ def fields(note):
                         rest.append('[weiteres Feld]')
         elif node.tag == W+'instrText' and depth == 1:
             code.append(node.text or '')
+        elif depth == 1 and node.tag == W+'t':
+            shown.append(node.text or '')
         elif not depth and node.tag == W+'t':
             rest.append(node.text or '')
     if depth:
@@ -83,7 +86,7 @@ def metadata(citation):
     for line in (data.get('note') or '').splitlines():
         key, sep, value = line.partition(':')
         if sep and key.strip() in ('part-title','container-title','collection-title','medium',
-                                   'version','edition','status','source','genre','original-title','volume-title'):
+                                   'version','edition','status','supplement-number','source','genre','original-title','volume-title'):
             data.setdefault(key.strip(), value.strip())
     return data
 
@@ -101,6 +104,17 @@ def pages(chain, locator):
         yield ' = '.join(parts[:index]+[part[:at]+' ('+locator+')'+part[at:]]+parts[index+1:])
 
 
+def standklammer(d, lang=False):
+    werte = []
+    if d.get('supplement-number'):
+        werte.append(str(d['supplement-number'])+'. Lfg')
+    if d.get('status'):
+        werte.append('Stand '+str(d['status']))
+    if lang and d.get('medium'):
+        werte.append(d['medium'])
+    return '('+', '.join(werte)+')' if werte else ''
+
+
 def comment_short(d, loc):
     """Lesefassung, Initialen und Kursivsetzung im Satz gesondert prüfen."""
     def role(key):
@@ -110,12 +124,14 @@ def comment_short(d, loc):
         return people[0]+' et al' if len(people)>3 else '/'.join(people)
     short = d.get('title-short')
     edition = (d.get('medium') and d.get('version')) or d.get('edition')
-    head = role('author')+' in '+role('editor')
+    head = role('author')
+    if d.get('genre') != 'Autorenkommentar':
+        head += ' in '+role('editor')
     if short:
         head += ', '+short
     if edition:
         head += '<sup>'+str(edition)+'</sup>'
-    return ' '.join(x for x in [head,short and d.get('volume-title'),d['part-title'],loc] if x)
+    return ' '.join(x for x in [head,short and d.get('volume-title'),d['part-title'],loc,standklammer(d)] if x)
 
 
 def order_hints(citations):
@@ -228,21 +244,71 @@ def audit(path):
                         mark('2.7',pos,'Zeitschriftenabkürzung kontrollieren')
                 if typ == 'article' and counts[uid]==1:
                     mark('13.14',pos,'Publikationsstand und dauerhaften Link prüfen',titel=title)
-                if typ == 'document' and d.get('container-title') and d.get('part-title'):
-                    db, edition = d.get('medium'), d.get('edition') or '1'
-                    work = (editors,d['container-title'],db, None if db else edition)
-                    version = d.get('version') if db else None
-                    key = (work,('Version',version) if version else ('Auflage',edition))
-                    if counts[uid]==1:
-                        if key in works:
-                            mark('5.18',pos,'Weitere erste Nennung in Kurzform prüfen',erste=works[key],
-                                 bestimmung=d['part-title'],version=version,stelle=loc,vorschlag=comment_short(d,loc))
-                        works.setdefault(key,pos)
-                        if work in entries:
-                            mark('5.15' if db else '5.8',pos,'Im LV zusammenführen',erste=entries[work],werk=work[1],datenbank=db,auflage=work[3])
-                        entries.setdefault(work,pos)
-                    if re.search(r'(?<!\w)'+re.escape(d['part-title'])+r'(?!\w)',loc):
-                        mark('5.16',pos,'Bestimmung im Locator prüfen')
+                if typ in ('document','book','chapter'):
+                    db = d.get('medium') if typ=='document' else None
+                    delivery, stand = d.get('supplement-number'), d.get('status')
+                    loose = bool(delivery or (stand and not db))
+                    edition = str(d.get('edition') or '1')
+                    if delivery and not re.fullmatch(r'[1-9]\d*',str(delivery)):
+                        mark('5.20',pos,'Lieferungsnummer prüfen',wert=delivery)
+                    if delivery and (db or d.get('version')):
+                        mark('5.9',pos,'Loseblatt und Onlineangaben trennen')
+                        continue
+                    if stand and re.match(r'(?i)^(stand\b|\d+\.\s*Lfg)',str(stand)):
+                        mark('5.13',pos,'Stand ohne Vorsatz oder Lieferung erfassen')
+                    if stand and not delivery and not db and counts[uid]==1:
+                        mark('5.20',pos,'Loseblattwerk ohne Lieferungsnummer oder fehlende Datenbank prüfen')
+                    if typ == 'document':
+                        art = d.get('genre')
+                        if re.search(r'(?im)^\s*(genre|type)\s*:', d.get('note') or ''):
+                            mark('5.6',pos,'Art im nativen Feld statt in Extra prüfen')
+                            cited.add(uid)
+                            continue
+                        if (not authors or art not in (None,'','Autorenkommentar') or
+                                bool(art)==bool(editors)):
+                            mark('5.6',pos,'Art, Autoren und Herausgeber abgleichen',art=art)
+                            cited.add(uid)
+                            continue
+                        if not d.get('container-title') or not d.get('part-title'):
+                            mark('5.4',pos,'Werk und Bestimmung prüfen')
+                            cited.add(uid)
+                            continue
+                        if not db and d.get('version'):
+                            mark('5.10',pos,'Version ohne Datenbank prüfen')
+                        if not abr and counts[uid]==1:
+                            mark('5.2',pos,'Allgemein bekannte Kurzform ohne Titel bestätigen')
+                        if re.search(r'(?<!\w)'+re.escape(d['part-title'])+r'(?!\w)',loc):
+                            mark('5.17',pos,'Bestimmung im Locator prüfen')
+                    if typ=='document' or loose:
+                        team = ('Hrsg',editors) if editors and (typ!='book' or not authors) else ('Autor',authors)
+                        werk = title if typ=='book' else d.get('container-title')
+                        if not team[1] or not werk:
+                            mark('5.22',pos,'Gesamtwerk manuell zuordnen')
+                            continue
+                        cited.discard(uid)
+                        work = (team,werk,db,None if db else edition,loose,d.get('volume'))
+                        version = d.get('version') if db else None
+                        key = (work,('Version',str(version)) if version else ('Auflage',edition))
+                        first_work = key not in works
+                        if counts[uid]==1:
+                            if not first_work and typ=='document':
+                                mark('5.18',pos,'Weitere erste Nennung in Kurzform prüfen',erste=works[key],
+                                     bestimmung=d['part-title'],version=version,stelle=loc,vorschlag=comment_short(d,loc))
+                            works.setdefault(key,pos)
+                            if work in entries:
+                                mark('5.15' if db else '5.22' if loose else '5.8',pos,'Im LV zusammenführen',
+                                     erste=entries[work],werk=werk,datenbank=db,auflage=work[3])
+                            entries.setdefault(work,pos)
+                        if db or loose:
+                            # Weitere Erstnennungen liegen vor der Schlussprüfung oft noch
+                            # in Langform vor. Den Stand in beiden Fassungen prüfen.
+                            raw = ' '.join(field['anzeige'].split())
+                            expected = standklammer(d, lang=first_work)
+                            auto_long = counts[uid]==1 and standklammer(d, lang=True) in raw
+                            if expected and expected not in raw and not auto_long:
+                                mark('5.11' if db else '5.21',pos,'Klammer im Zitat prüfen',erwartet=expected)
+                            if db and counts[uid]>1 and standklammer(d, lang=True) in raw and len(citations)==1:
+                                mark('5.11',pos,'Datenbank im Folgezitat streichen',datenbank=db)
                 if typ=='legal_case':
                     if d.get('collection-title')=='EU':
                         if not abr:

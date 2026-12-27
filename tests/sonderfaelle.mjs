@@ -1,7 +1,7 @@
 // Eingaben in Zotero-Feldern und unabhängige Erwartungen an die Word-Integration.
 import assert from 'node:assert/strict';
 import {cases, person} from './faelle.mjs';
-import {integration, render} from './zotero.mjs';
+import {exported, integration, probe, render} from './zotero.mjs';
 
 export function sonderfaelle(xml, items, bib, at) {
   const rows = [];
@@ -34,8 +34,54 @@ export function sonderfaelle(xml, items, bib, at) {
     const tail='<sup>'+v+'</sup> '+part+(n?' '+n:'');
     sample('5.10–18',id,'ON',{title:'Testrecht – '+part,extra:['container-title: Testrecht','part-title: '+part,
       'medium: example.org','version: '+v,'status: '+stand].join('\n')},n,
-      t+' in '+b+' (Hrsg), Testrecht'+tail+' (Stand '+stand+', example.org)',t+' in '+b+', TR'+tail,b+' (Hrsg), Testrecht (example.org)');
+      t+' in '+b+' (Hrsg), Testrecht'+tail+' (Stand '+stand+', example.org)',t+' in '+b+', TR'+tail+' (Stand '+stand+')',b+' (Hrsg), Testrecht (example.org)');
   }
+  // 5.6 und 5.19–22. Dieselben Daten durch beide echten Zotero-Exportwege schicken.
+  const autor={type:'Autorenkommentar',creators:[person('Zinn')]};
+  const werk={title:'Testrecht – § 15',extra:'container-title: Testrecht\npart-title: § 15\nedition: 3'};
+  const lfg='\nsupplement-number: 42', stand='\nstatus: 10/2026';
+  for (const get of [exported,integration]) {
+    const d={...get({...cases.K4.input,...autor,...werk,extra:werk.extra+lfg+stand}),id:'X'};
+    assert.equal(d.genre,'Autorenkommentar');
+    const vars=['genre','container-title','part-title','edition','supplement-number','status'];
+    const p=probe({X:d},'<group delimiter=" | ">'+vars.map(v=>'<text variable="'+v+'"/>').join('')+'</group>');
+    assert.equal(p.cite('X'),'Autorenkommentar | Testrecht | § 15 | 3 | 42 | 10/2026');
+  }
+  const hoch='<sup>3</sup>', lang=z+', Testrecht'+hoch, kurz=z+', TR'+hoch;
+  const pos=' § 15 Rz 2', kl=' (42. Lfg, Stand 10/2026)', lvL=lang+' (Loseblattwerk)';
+  const hg=t+' in '+b, hgL=hg+' (Hrsg), Testrecht'+hoch, hgK=hg+', TR'+hoch;
+  sample('5.6','AutorDruck','K4',{...werk,...autor},'Rz 2',lang+' (2025)'+pos,kurz+pos,lang+' (2025)');
+  sample('5.2','AutorBekannt','K4',{...werk,...autor,shortTitle:''},'Rz 2',lang+' (2025)'+pos,z+hoch+pos,lang+' (2025)');
+  const team=['Zinn','Blau','Grün','Weiß'];
+  const alle=team.map(n=>'<i>'+n+'</i>').join('/')+', Testrecht'+hoch+' (2025)';
+  sample('1.1, 5.6','AutorTeam','K4',{...werk,...autor,creators:team.map(n=>person(n))},'Rz 2',
+    alle+pos,'<i>'+z+' <span style="font-style:normal;">et al</span></i>, TR'+hoch+pos,alle);
+  const on=werk.extra+'\nmedium: example.org\nversion: 1.10'+stand;
+  sample('5.11','AutorOnline','ON',{...werk,...autor,extra:on},'Rz 2',
+    z+', Testrecht<sup>1.10</sup>'+pos+' (Stand 10/2026, example.org)',
+    z+', TR<sup>1.10</sup>'+pos+' (Stand 10/2026)',z+', Testrecht (example.org)');
+  sample('5.11','OnlineOhneVersion','ON0',{extra:cases.ON0.input.extra+stand},'',
+    hg+' (Hrsg), Testrecht Art 4 (Stand 10/2026, example.org)',hg+', TR Art 4 (Stand 10/2026)',b+' (Hrsg), Testrecht (example.org)');
+  sample('5.12','AutorOnlineAuflage','K4',{...werk,...autor,extra:werk.extra+'\nmedium: example.net'},'',
+    lang+' § 15 (example.net)',kurz+' § 15',z+', Testrecht (example.net)');
+  const loose={...werk,...autor,extra:werk.extra+lfg+stand,date:''};
+  for (const [id,extra,end] of [['AutorLfg',lfg+stand,kl],['NurLfg',lfg,' (42. Lfg)'],['NurStand',stand,' (Stand 10/2026)']])
+    sample('5.19–22',id,'K4',{...loose,extra:werk.extra+extra},'Rz 2',lang+pos+end,kurz+pos+end,lvL);
+  sample('5.9, 5.21','DigitalLfg','K4',{...werk,extra:loose.extra,url:'https://example.org/scan'},'',
+    hgL+' § 15'+kl,hgK+' § 15'+kl,b+' (Hrsg), Testrecht'+hoch+' (Loseblattwerk)');
+  sample('5.19','BuchLfg','Z',{title:'Testrecht',shortTitle:'TR',volume:'',edition:'3',extra:loose.extra.split('edition: 3')[1]},
+    '42',lang+' 42'+kl,kurz+' 42'+kl,lvL);
+  sample('5.19','BeitragLfg','KA',{extra:lfg.trim()+stand},'5',z+', A, in '+b+' (Hrsg), Sammeltest 1 (5)'+kl,
+    z+' in '+b+' 1 (5)'+kl,b+' (Hrsg), Sammeltest (Loseblattwerk)');
+  const mischform=render({x:{...integration({...cases.K4.input,...loose,extra:on+lfg}),id:'x'}},xml);
+  assert.match(mischform.cite('x'),/FEHLER – Publikationsform prüfen/);
+  const konflikt=render({x:{...integration({...cases.K4.input,type:'Autorenkommentar'}),id:'x'}},xml);
+  for(const s of [konflikt.cite('x'),konflikt.cite('x'),...bib(konflikt)])assert.match(s,/FEHLER – Art und Herausgeber prüfen/);
+  const sort=render(items,xml);
+  sort.cite('AutorLfg','DigitalLfg');
+  assert.deepEqual(bib(sort),[b+' (Hrsg), Testrecht'+hoch+' (Loseblattwerk)',lvL]);
+  const rich=render(items,xml,'rtf');
+  for(const out of [rich.cite('AutorLfg'),rich.cite('AutorLfg')])assert(out.endsWith(kl),out);
   const ogh='OGH 1 Ob 1/20a';
   for(const [id,chain] of [['Band','SZ 74/21 = SSt 72/2'],['Sammlung','VfSlg 19.001 = VwSlg 12.345 A'],
     ['Viele','SZ 2020/1 = ZK 2020/2 (<i>Rot/Blau/Grau/Gelb</i>) = ZT 2021, 7 (abl <i>Test</i>)']])
@@ -131,6 +177,30 @@ export function gegenproben(xml,items,bib) {
   const r=render(sort,xml);
   r.cite('D','A','C','Z','B');
   assert.deepEqual(bib(r).map(x=>x.split(', ')[1]),['B (2025)','Z (2025)','A (2026)','C (2020)','D (2019)']);
+  // 14.7: Suchtitel und Beitragsname laufen dem Titel des Gesamtwerks entgegen.
+  for(const form of ['Druck','Online','Autorenkommentar','Loseblatt','Loseblattbeitrag','Beitrag']){
+    const paar={};
+    for(const [id,autor,werk] of [['Z','Ahorn','Zivilrecht'],['A','Zinn','Abgabenrecht']]){
+      const beitrag=form.endsWith('beitrag') || form==='Beitrag';
+      const daten={...cases[beitrag?'KA':'K4'].input,uri:'urn:example:'+id,
+        title:beitrag?autor:autor+' – '+werk+' – Art 4',shortTitle:werk,
+        creators:[person(form==='Beitrag'?'Test':autor),person('Blau','editor')]};
+      if(beitrag) daten.bookTitle=werk;
+      else daten.extra='container-title: '+werk+'\npart-title: Art 4';
+      if(form==='Online') daten.extra+='\nmedium: example.org';
+      if(form.startsWith('Loseblatt')) daten.extra=(daten.extra||'')+'\nsupplement-number: 4';
+      if(form==='Autorenkommentar'){
+        daten.type='Autorenkommentar';
+        daten.creators=[person('Blau')];
+      }
+      paar[id]={...integration(daten),id};
+    }
+    const probe=render(paar,xml,'text');
+    const fussnote=probe.cite('Z','A');
+    assert.match(fussnote,/Zivilrecht.*Abgabenrecht/,form+' Zitierreihenfolge');
+    const titel=probe.bibliography().map(row=>row.match(/Zivilrecht|Abgabenrecht/)[0]);
+    assert.deepEqual(titel,form==='Beitrag'?['Zivilrecht','Abgabenrecht']:['Abgabenrecht','Zivilrecht'],form+' LV');
+  }
   const names=render(items,xml);
   names.cite('N1','N2','N3');
   assert.deepEqual(bib(names),['<i>Gleich, Anna</i>, Titel N1 (2025)','<i>Gleich, Anton</i>, Titel N3 (2025)','<i>Gleich, B.</i>, Titel N2 (2025)']);
